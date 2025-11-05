@@ -1,7 +1,4 @@
-import "./polygence.css";
-import "./App.css";
-import { useEffect, useState } from "react";
-
+import React, { useEffect, useState } from "react";
 import { realData } from "./data";
 
 const initData = {
@@ -134,7 +131,7 @@ function App() {
   };
 
   return (
-    <div className="bg-dark h-100 d-flex flex-column">
+    <div className="bg-gray-900 h-full flex flex-col">
       {showX && (
         <div className="over" onClick={() => updateGameData({ showX: false })}>
           <div className="center">❌</div>
@@ -142,11 +139,12 @@ function App() {
       )}
       {showSelectTeam && (
         <div className="over">
-          <div className="card p-8">
-            <h4>Select the team who scores the point</h4>
+          <div className="bg-white rounded-lg shadow-md p-8">
+            <h4 className="text-xl font-semibold mb-4">Select the team who scores the point</h4>
             {Object.keys(teams).map((teamName) => (
               <button
-                className="btn my-3"
+                key={teamName}
+                className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors my-3 w-full"
                 onClick={() => {
                   updateTeamScore(teamName, currentQuestion.point);
                   updateCurrentQuestion({ played: true });
@@ -158,7 +156,7 @@ function App() {
               </button>
             ))}
             <button
-              className="btn btn-danger"
+              className="px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700 transition-colors mt-4 w-full"
               onClick={() => updateGameData({ showSelectTeam: false })}
             >
               Cancel
@@ -167,22 +165,22 @@ function App() {
         </div>
       )}
       <header className="m-5">
-        <h3 className="text-primary m-5 text-center">Játék és Muzsika 120 percben</h3>
+        <h3 className="text-blue-600 m-5 text-center text-2xl font-bold">Játék és Muzsika 120 percben</h3>
       </header>
-      <div className="d-flex flex-row flex-grow-1 justify-content-around gap-8">
-        <div className="d-flex flex-column flex-grow-1 mx-8">
+      <div className="flex flex-row flex-grow justify-around gap-8">
+        <div className="flex flex-col flex-grow mx-8">
           {!currentQuestion && (
-            <div className="board row">
+            <div className="board">
               {categories.map((category, categoryId) => (
-                <div className="col" key={categoryId}>
-                  <h2 className="text-white text-center">
+                <div className="flex flex-col" key={categoryId}>
+                  <h2 className="text-white text-center text-xl font-semibold mb-4">
                     {category.name}
                   </h2>
                   {category.questions.map((question, questionId) => (
                     <div
                       key={questionId}
-                      className={`card d-flex my-6 p-6 justify-content-center align-items-center clickable ${
-                        question.played && "bg-dark text-white-50"
+                      className={`bg-white rounded-lg shadow-md flex my-6 p-6 justify-center items-center clickable ${
+                        question.played && "bg-gray-900 text-white/50"
                       }`}
                       onClick={() => {
                         updateGameData({
@@ -191,7 +189,7 @@ function App() {
                         });
                       }}
                     >
-                      <h3 className="m-0">{question.point}</h3>
+                      <h3 className="m-0 text-2xl font-bold">{question.point}</h3>
                     </div>
                   ))}
                 </div>
@@ -200,33 +198,33 @@ function App() {
           )}
           {currentQuestion && (
             <>
-              <div className="question flex-grow-1">
-                <h3 className="text-secondary">
+              <div className="question flex-grow">
+                <h3 className="text-gray-600 text-xl mb-4">
                   {currentCategory.name} ({currentQuestion.type}){" "}
                   {currentQuestion.point} pontért
                 </h3>
                 {(currentQuestion.revealed || admin) && (
-                  <h1 className={`text-white my-8 ${!currentQuestion.revealed && "opacity-50"}`}>
+                  <h1 className={`text-white my-8 text-4xl font-bold ${!currentQuestion.revealed && "opacity-50"}`}>
                     {currentQuestion.question}
                   </h1>
                 )}
                 {currentQuestion.revealed && currentQuestion.type === "ff" && (
-                  <div className="d-grid gap-5 answer-container">
+                  <div className="grid gap-5 answer-container">
                     {currentQuestion.answers.map((answer, answerId) => (
                       <div
                         key={answerId}
-                        className={`card d-flex flex-row justify-content-between ${
+                        className={`bg-white rounded-lg shadow-md flex flex-row justify-between p-4 ${
                           admin && !answer.revealed && "unrevealed"
                         }`}
                       >
-                        <h4 className="m-4">
+                        <h4 className="m-4 text-lg">
                           {answerId + 1}.{" "}
                           {(answer.revealed || admin) && answer.answer}
                         </h4>
                         {admin && (
                           <button
                             disabled={answer.revealed}
-                            className="btn btn-warning"
+                            className="px-4 py-2 bg-yellow-500 text-white rounded hover:bg-yellow-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                             onClick={() => {
                               updateAnswer(answerId, { revealed: true });
                             }}
@@ -235,7 +233,7 @@ function App() {
                           </button>
                         )}
                         {!admin && answer.revealed && (
-                          <div className="btn btn-primary bold">
+                          <div className="px-4 py-2 bg-blue-600 text-white rounded font-bold">
                             {answer.points}
                           </div>
                         )}
@@ -245,30 +243,39 @@ function App() {
                 )}
                 {currentQuestion.type !== "ff" &&
                   (currentQuestion.answerRevealed || admin) && (
-                    <div className="d-flex justify-content-center flex-column align-items-center">
-                      <div className={`card bg-success h1 p-8 ${!currentQuestion.answerRevealed && "opacity-50"}`}>
+                    <div className="flex justify-center flex-col items-center">
+                      <div className={`bg-green-600 text-white text-4xl font-bold p-8 rounded-lg shadow-md ${!currentQuestion.answerRevealed && "opacity-50"}`}>
                         <h1 className="m-0">✅ {currentQuestion.answer}</h1>
                       </div>
                         {currentQuestion.videoId && admin && (
-                          <div className="d-flex align-items-center gap-8">
-                          <iframe width="560" height="315" src={`https://www.youtube.com/embed/${currentQuestion.videoId}?start=${currentQuestion.videoStart}`}
-                           title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen className="mt-8"></iframe>
-                           <div className="text-white mt-8 w-50">{currentQuestion.funfact}</div>
+                          <div className="flex items-center gap-8 mt-8">
+                          <iframe 
+                            width="560" 
+                            height="315" 
+                            src={`https://www.youtube.com/embed/${currentQuestion.videoId}?start=${currentQuestion.videoStart}`}
+                            title="YouTube video player" 
+                            frameBorder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                            referrerPolicy="strict-origin-when-cross-origin" 
+                            allowFullScreen 
+                            className="mt-8"
+                          ></iframe>
+                           <div className="text-white mt-8 w-1/2">{currentQuestion.funfact}</div>
                           </div>
                         )}
                     </div>
                   )}
               </div>
               {admin && (
-                <div className="actions d-flex flex-row my-10 justify-content-between">
-                  <div className="d-flex flex-row">
+                <div className="actions flex flex-row my-10 justify-between">
+                  <div className="flex flex-row gap-4">
                     {currentQuestion.type !== "ff" && (
                       <button
                         disabled={
                           currentQuestion.answerRevealed ||
                           !currentQuestion.revealed
                         }
-                        className="btn btn-warning me-5"
+                        className="px-4 py-2 bg-yellow-500 text-white rounded hover:bg-yellow-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed mr-5"
                         onClick={() => {
                           updateCurrentQuestion({ answerRevealed: true });
                         }}
@@ -277,7 +284,7 @@ function App() {
                       </button>
                     )}
                     <button
-                      className="btn btn-danger"
+                      className="px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                       disabled={currentQuestion.revealed}
                       onClick={() => {
                         updateCurrentQuestion({ revealed: true });
@@ -286,19 +293,22 @@ function App() {
                       Reveal question
                     </button>
                     <button
-                      className="btn btn-primary mx-5"
+                      className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors mx-5"
                       onClick={() => {
                         updateGameData({ showSelectTeam: true });
                       }}
                     >
                       Question completed
                     </button>
-                    <button className="btn btn-secondary" onClick={backToBoard}>
+                    <button 
+                      className="px-4 py-2 bg-gray-600 text-white rounded hover:bg-gray-700 transition-colors" 
+                      onClick={backToBoard}
+                    >
                       Back
                     </button>
                   </div>
                   <button
-                    className="btn btn-danger"
+                    className="px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700 transition-colors"
                     onClick={() => updateGameData({ showX: true })}
                   >
                     Show X
@@ -309,15 +319,15 @@ function App() {
           )}
         </div>
         <div className="scores mx-10">
-          <h4 className="text-white">Pontok</h4>
-          <div className="d-grid score-table gap-2">
-            {orderedTeams.map((team) => (
-              <>
-                <div className="col text-white-50 d-flex justify-content-end">
+          <h4 className="text-white text-xl font-semibold mb-4">Pontok</h4>
+          <div className="grid score-table gap-2">
+            {orderedTeams.map((team, index) => (
+              <React.Fragment key={index}>
+                <div className="text-white/50 flex justify-end items-center pr-2">
                   {team.score}
                 </div>
-                <div className="col text-primary">{team.name}</div>
-              </>
+                <div className="text-blue-600 font-semibold">{team.name}</div>
+              </React.Fragment>
             ))}
           </div>
         </div>

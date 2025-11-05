@@ -1,18 +1,61 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  height: 100%;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+      'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    height: 100%;
+  }
+
+  html, #root {
+    height: 100%;
+  }
+
+  code {
+    font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+      monospace;
+  }
 }
 
-html, #root {
-  height: 100%;
-}
+@layer components {
+  .clickable {
+    @apply cursor-pointer;
+  }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+  .board {
+    @apply grid grid-cols-6 gap-4;
+  }
+
+  .answer-container {
+    @apply grid grid-cols-2;
+    grid-template-rows: repeat(5, 1fr);
+    grid-auto-flow: column;
+  }
+
+  .unrevealed {
+    @apply bg-white/40;
+  }
+
+  .over {
+    @apply fixed w-full h-full z-10 flex items-center justify-center;
+  }
+
+  .over .center {
+    @apply text-[300px];
+  }
+
+  .scores {
+    @apply min-w-[100px];
+  }
+
+  .scores .score-table {
+    @apply grid;
+    grid-template-columns: 1fr 2fr;
+  }
 }
