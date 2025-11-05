@@ -1,7 +1,7 @@
 const fakeData = {
   categories: [
     {
-      name: "History",
+      name: "Folytatás",
       questions: [
         {
           type: "trivia",
@@ -94,139 +94,91 @@ const fakeCategories = [
 const realData = {
   categories: [
     {
-      name: "History",
+      name: "Folytatás",
       questions: [
         {
           type: "trivia",
           played: false,
           revealed: false,
-          question: "How many years are between the foundation of Hungary and the USA?",
-          answer: "881",
+          question: `Magyarok! Férfiak és asszonyok!\n
+                      Hallgassátok Koppány vezért!\n
+                      Nem kérdem én, anyád hol szült világra\n
+                      Nem kérdem én, apád ki volt`,
+          answer: `Csak annyit kérdezek, a válaszra várva:\n
+Rabok legyünk vagy szabadok?`,
+          videoId: "dcs0du0_110",
+          videoStart: 36,
           answerRevealed: false,
           point: 100,
+          funfact: "Az István, a király az első és máig legmeghatározóbb magyar rockopera, amelyet Szörényi Levente és Bródy János alkotott 1983-ban. A történet a kereszténység felvétele idején játszódik, István (a nyugati típusú állam megteremtője) és a pogány hitet képviselő Koppány herceg történelmi-politikai és ideológiai küzdelmét állítja szembe, ezzel generációk számára tette emlékezetessé a nemzetalapítás dilemmáit."
         },
         {
-          type: "numbers",
+          type: "trivia",
           played: false,
           revealed: false,
-          question: "On what date was the company founded?",
+          question: `Lehet, létezik ő is,\n
+aki többre képes az embernél.\n
+Egyszer ismeretlen távolba vágyom,\n
+máskor megriaszt egy álom,`,
+          answer: `hogy a hang,\n
+hogy a csend,\n
+hogy a fény,\n
+hogy a tűz,\n
+már nem vigyáz e cseppnyi földre,\n
+s el kell mennünk mindörökre.`,
+          videoId: "5ffxT7Q_whE",
+          videoStart: 37,
           point: 200,
-          answer: "April 29, 2019",
           answerRevealed: false,
+          funfact: "A félig mese, félig musical műfajú A padlás Presser Gábor, Sztevanovity Dusán és Horváth Péter mára klasszikussá érett darabja, amely a budapesti Vígszínházban 1988-as bemutatója óta töretlen sikerrel fut. A cselekmény egy elhagyott padláson játszódik, ahol egy tudós (Rádiós) és elfeledett, a túlvilágra vágyó mesebeli szellemek találkoznak, miközben egy gengszter (Barrabás) és a rendőrök kereszttüzébe kerülnek. A darab a hit, a szeretet és az elvágyódás egyetemes üzenetét közvetíti olyan ikonikus dalokon keresztül, mint a Fényév távolság és a Varázskönyv."
         },
         {
-          type: "ff",
+          type: "trivia",
           played: false,
           revealed: false,
-          question: "Who inspired you to choose your field of study?",
-          funfact: 'some famous individuals were listed, like public health official Hans Rosling, or Ironman',
+          question: `Először is, elő a régi elvvel!
+Először üss, és utána nyelvelj!
+Így a tuti hatás nem marad el.`,
+          answer: `Egy jó ütés nagy csodákra képes,
+Kitüntetés, csillagokkal ékes.`,
+          answerRevealed: false,
+          videoId: "He6F6Be9KyY",
+          videoStart: 42,
+          funfact: 'A dzsungel könyve a Dés László – Geszti Péter szerzőpáros hosszú időn át legsikeresebb magyar musicalje, amely dalai a "Beindul a pofonofon" és a "Mit adhatnék?" azonnal rádiós slágerekké váltak, és a darab a mai napig több mint 1000 előadást ért meg a Pesti Színházban (Vígszínház), ami a magyar színháztörténet egyik rekordja.',
           point: 300,
-          answers: [
-            {
-              revealed: false,
-              answer: "teacher / mentor",
-              points: 26,
-            },
-            {
-              revealed: false,
-              answer: "myself",
-              points: 19,
-            },
-            {
-              revealed: false,
-              answer: "movie",
-              points: 17,
-            },
-            {
-              revealed: false,
-              answer: "science",
-              points: 12,
-            },
-            {
-              revealed: false,
-              answer: "counselor",
-              points: 10,
-            },
-            {
-              revealed: false,
-              answer: "parent",
-              points: 8,
-            },
-            {
-              revealed: false,
-              answer: "mushrooms / plants",
-              points: 2,
-            },
-          ],
         },
         {
-          type: "ff",
+          type: "trivia",
           played: false,
           revealed: false,
-          question: "What has been the most unexpected part of your Polygence experience?",
-          funfact: "smart mentor answer comes from students, except one, some are geniunly surprised that students want to work with them",
+          question: `Szegény fiúk ott legfelül
+Talpig aranyban, de tök egyedül
+A hatalom nyűg, csak ostoba lánc
+Amíg itt lenn folyton szabad a tánc!`,
+          answer: `Mámort hoz és kéjjel kínál minden száj és bájos szempár
+Csók ha csattan, láb ha röppen, nadrág csusszan, ágyú dörren`,
+          answerRevealed: false,
+          videoId: "cVWzQoYeg-A",
+          videoStart: 73,
+          funfact: 'A Rómeó és Júlia (eredetileg francia musical) 2004-ben forradalmasította a magyar zenés színházi életet azzal, hogy Shakespeare klasszikus tragédiáját modern rock-pop slágerekkel ("Szívből szeretni", "Lehetsz király") és látványos, kortárs koreográfiával adaptálta, egyedülálló, francia stílusú produkciót teremtve.',
           point: 400,
-          answers: [
-            {
-              revealed: false,
-              answer: "smart student",
-              points: 59,
-            },
-            {
-              revealed: false,
-              answer: "enjoying teaching",
-              points: 23,
-            },
-            {
-              revealed: false,
-              answer: "symposium",
-              points: 16,
-            },
-            {
-              revealed: false,
-              answer: "learning (new) skills",
-              points: 15,
-            },
-            {
-              revealed: false,
-              answer: "good connection",
-              points: 14,
-            },
-            {
-              revealed: false,
-              answer: "research is fun",
-              points: 10,
-            },
-            {
-              revealed: false,
-              answer: "huge interest",
-              points: 9,
-            },
-            {
-              revealed: false,
-              answer: "smart mentor",
-              points: 5,
-            },
-            {
-              revealed: false,
-              answer: "dumb student",
-              points: 1,
-            },
-          ],
         },
+        
         {
           type: "minigame",
           played: false,
           revealed: false,
-          question: "Count each color!",
-          answer: "5-10 minute mashup",
+          question: "Pufi",
+          answer: "Ki tudja a legtöbbet?",
           point: 500,
           answerRevealed: false,
+          videoId: "bESGLojNYSo",
+          videoStart: 0,
         },
       ],
     },
     {
-      name: "Physics",
+      name: "Szívecske",
       questions: [
         {
           type: "ff",
@@ -333,138 +285,71 @@ const realData = {
       ],
     },
     {
-      name: "Social",
+      name: "És a színpadon!",
       questions: [
         {
-          type: "numbers",
+          type: "trivia",
           played: false,
           revealed: false,
-          question: "How many chat messages were sent on the platform?",
-          answer: "422937",
+          question: "Ki az előadó? Bónusz: Mi a szám címe?",
+          answer: "Szandi - Szerelmes szívek",
+          videoId: "-6Ol_NYCF1A",
+          videoStart: 8,
           answerRevealed: false,
           point: 100,
-        },
-        {
-          type: "ff",
-          played: false,
-          revealed: false,
-          question: "What are the most common words in Polygence students' applications?",
-          point: 200,
-          answers: [
-            {
-              revealed: false,
-              answer: "research",
-              points: 7555,
-            },
-            {
-              revealed: false,
-              answer: "interest",
-              points: 4802,
-            },
-            {
-              revealed: false,
-              answer: "project",
-              points: 3687,
-            },
-            {
-              revealed: false,
-              answer: "learn",
-              points: 3476,
-            },
-            {
-              revealed: false,
-              answer: "help",
-              points: 2084,
-            },
-            {
-              revealed: false,
-              answer: "different",
-              points: 1807,
-            },
-            {
-              revealed: false,
-              answer: "people",
-              points: 1700,
-            },
-            {
-              revealed: false,
-              answer: "paper",
-              points: 1563,
-            },
-            {
-              revealed: false,
-              answer: "Polygence",
-              points: 1087,
-            },
-          ],
-        },
-        {
-          type: "minigame",
-          played: false,
-          revealed: false,
-          question: "Fit as many as you can!",
-          point: 300,
-          answer: "-",
-          answerRevealed: false,
-        },
-        {
-          type: "ff",
-          played: false,
-          revealed: false,
-          question: "What is the most annoying thing on the Polygence platform?",
-          funfact: 'schedule, nav doubles, you can never please everybody',
-          point: 400,
-          answers: [
-            {
-              revealed: false,
-              answer: "barriers or requirements",
-              points: 34,
-            },
-            {
-              revealed: false,
-              answer: "crashes / glitches",
-              points: 19,
-            },
-            {
-              revealed: false,
-              answer: "not knowing that something exists",
-              points: 17,
-            },
-            {
-              revealed: false,
-              answer: "refresh",
-              points: 15,
-            },
-            {
-              revealed: false,
-              answer: "mobile",
-              points: 12,
-            },
-            {
-              revealed: false,
-              answer: "navigation",
-              points: 8,
-            },
-            {
-              revealed: false,
-              answer: "scheduling",
-              points: 3,
-            },
-          ],
+          funfact: "A Szerelmes szívek Fenyő Miklós szerzeménye, amely Szandi 1991-ben kiadott harmadik albumának címadó dala és egyben a róla szóló, azonos című zenés filmvígjáték betétdala. A dal a '90-es évek elejének jellegzetes, fülbemászó tinipop slágere, mely a naiv, első szerelmek témáját dolgozza fel, és hozzájárult ahhoz, hogy Szandi – minden idők legfiatalabb platinalemezes előadójaként – valódi tini-idollá váljon."
         },
         {
           type: "trivia",
           played: false,
           revealed: false,
-          question: "What was the first tweet ever?",
-          answer: "just set up my twttr",
-          point: 500,
+          question: "Ki az előadó? Bónusz: Mi a szám címe?",
+          answer: "Belga - Nemzeti Hip Hop",
+          videoId: "jS-jSTVt670",
+          videoStart: 44,
           answerRevealed: false,
+          point: 200,
+          funfact: "A magyar rap szatírikus himnusza, amely élesen, de humorosan figurázza ki a 2000-es évek elején feltörekvő, a nyugati rap kultúrát magyaros motívumokkal és nacionalista sztereotípiákkal összekeverő, népi-nemzeti retorikát. A dal, amelyben olyan figurák szerepelnek, mint a Trianontagadó Tibi vagy a Darutollas föveget viselő rapper, kultikus jelentőségűvé vált a magyar underground popkultúrában, mint a hazai rap-trendek görbe tükre."
+        },
+        {
+          type: "minigame",
+          played: false,
+          revealed: false,
+          question: "Kapj el amennyit tudsz!",
+          point: 300,
+          answer: "-",
+          answerRevealed: false,
+          videoId: "ArTbyFQpQ_8",
+          videoStart: 0,
+        },
+        {
+          type: "trivia",
+          played: false,
+          revealed: false,
+          question: "Ki az előadó? Bónusz: Mi a szám címe?",
+          answer: "Azahriah - introvertált dal",
+          videoId: "L99hpL5rLrs",
+          videoStart: 26,
+          answerRevealed: false,
+          point: 400,
+          funfact: "Baukó Attila egyik legnépszerűbb száma, amely az elmúlt években berobbant új generációs alternatív popzene himnusza lett. A dal a bezárkózás, a krízisben lévő egzisztencia és a társadalmi elvárások elől való menekülés témáját dolgozza fel egy rendkívül személyes, őszinte szöveggel (chilis Sobát zabálok a szobában), ami a fiatalok tömegei számára tette azonnal felismerhetővé és kultikus darabbá."
+        },
+        {
+          type: "trivia",
+          played: false,
+          revealed: false,
+          question: "Ki az előadó? Bónusz: Mi a szám címe?",
+          answer: "Wellhello - Rakpart",
+          videoId: "HUp0WTVi55Y",
+          videoStart: 15,
+          answerRevealed: false,
+          point: 500,
+          funfact: "A dal a 2014-es nyári éjszakák, a Dunapart, a fiatalos bulizás és a felszabadult, gondtalan életérzés himnusza, amely a rap és pop fúziójával, valamint rendkívül fülbemászó refrénjével (Szív, tüdő, máj, mindenem a tiéd) évekre bebetonozta a duót a hazai rádiók élvonalába."
         },
       ],
     },
     {
-      name: "Culture",
+      name: "Mellékes",
       questions: [
         {
           type: "ff",
@@ -590,8 +475,44 @@ const realData = {
       ],
     },
     {
-      name: "Homework",
+      name: "Püré",
       questions: [
+        {
+          type: "trivia",
+          played: false,
+          revealed: false,
+          question: "Ki a 2 előadó? Bónusz: Mik a számok címei?",
+          answer: "Taylor Swift x Backstreet Boys",
+          videoId: "ugOI_5Q3900",
+          videoStart: 48,
+          answerRevealed: false,
+          point: 100,
+          funfact: "Elisabeth Taylor, Everybody"
+        },
+        {
+          type: "trivia",
+          played: false,
+          revealed: false,
+          question: "Ki a 2 előadó? Bónusz: Mik a számok címei?",
+          answer: "Nirvana x Dead or Alive",
+          videoId: "-EmnNRw-cHE",
+          videoStart: 24,
+          answerRevealed: false,
+          point: 200,
+          funfact: "Smells Like Teen Spirit, You Spin Me Round (Like a Record)"
+        },
+        {
+          type: "trivia",
+          played: false,
+          revealed: false,
+          question: "Ki a 2 előadó? Bónusz: Mik a számok címei?",
+          answer: "Carly Re Jepsen x DMX",
+          videoId: "Fegs-XVKgnM",
+          videoStart: 32,
+          answerRevealed: false,
+          point: 300,
+          funfact: ""
+        },
         {
           type: "minigame",
           played: false,
@@ -602,109 +523,18 @@ const realData = {
           point: 100,
         },
         {
-          type: "numbers",
-          played: false,
-          revealed: false,
-          question: "How many assignments have been submitted to the platform?",
-          point: 200,
-          answer: "26764",
-          answerRevealed: false,
-        },
-        {
-          type: "ff",
-          played: false,
-          revealed: false,
-          question: "What is the best thing on the Polygence platform?",
-          funfact: 'Some misunderstood, being able to research what you want, schedule, nav doubles, you can never please everybody', 
-          point: 300,
-          answers: [
-            {
-              revealed: false,
-              answer: "resources / tools",
-              points: 57,
-            },
-            {
-              revealed: false,
-              answer: "chat",
-              points: 28,
-            },
-            {
-              revealed: false,
-              answer: "ui / design",
-              points: 15,
-            },
-            {
-              revealed: false,
-              answer: "integrations",
-              points: 14,
-            },
-            {
-              revealed: false,
-              answer: "navigation",
-              points: 12,
-            },
-            {
-              revealed: false,
-              answer: "scheduling",
-              points: 8,
-            },
-          ],
-        },
-        {
           type: "trivia",
           played: false,
           revealed: false,
-          question: `Who said this: "If you judge a fish by it's ability to climb a tree, it will live it's whole life believing that it is stupid."`,
-          answer: "Albert Einstein",
-          point: 400,
+          question: "Ki a 2 előadó? Bónusz: Mik a számok címei?",
+          answer: "Mariah Carey x My Chemical Romance",
+          videoId: "3zQ53oXITyk",
+          videoStart: 49,
           answerRevealed: false,
-        },
-        {
-          type: "ff",
-          played: false,
-          revealed: false,
-          question: "What type of assignment do students enjoy the most?",
           point: 500,
-          answers: [
-            {
-              revealed: false,
-              answer: "researching",
-              points: 61,
-            },
-            {
-              revealed: false,
-              answer: "presentation",
-              points: 35,
-            },
-            {
-              revealed: false,
-              answer: "coding",
-              points: 18,
-            },
-            {
-              revealed: false,
-              answer: "writing paper",
-              points: 16,
-            },
-            {
-              revealed: false,
-              answer: "simple",
-              points: 9,
-            },
-            {
-              revealed: false,
-              answer: "all",
-              points: 4,
-            },
-            {
-              revealed: false,
-              answer: "mentor matching",
-              points: 1,
-            },
-          ],
+          funfact: "All I Want for Christmas Is You, Welcome to the Black Parade"
         },
-        
-      ],
+      ]
     },
   ],
 };

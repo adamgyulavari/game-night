@@ -11,11 +11,9 @@ const initData = {
   showX: false,
   showSelectTeam: false,
   teams: {
-    Asskickers: 0,
-    Bukfenc: 0,
-    SecondPlace: 0,
-    Dominators: 0,
-    TeamC: 0,
+    'Csapat 1': 0,
+    'Csapat 2': 0,
+    'Csapat 3': 0,
   },
 };
 
@@ -40,11 +38,11 @@ function App() {
 
   useEffect(() => {
     const data = getStorage();
-    if (data !== null && data !== "null") {
-      setGameData(JSON.parse(data));
-    } else {
-      setGameData(initData);
-    }
+    setGameData(initData);
+    // if (data !== null && data !== "null") {
+      // setGameData(JSON.parse(data));
+    // } else {
+    // }
   }, []);
 
   useEffect(() => {
@@ -168,16 +166,16 @@ function App() {
           </div>
         </div>
       )}
-      <header>
-        <h3 className="text-primary my-5 text-center">Polygence Game Show</h3>
+      <header className="m-5">
+        <h3 className="text-primary m-5 text-center">Játék és Muzsika 120 percben</h3>
       </header>
       <div className="d-flex flex-row flex-grow-1 justify-content-around gap-8">
-        <div className="container d-flex flex-column flex-grow-1">
+        <div className="d-flex flex-column flex-grow-1 mx-8">
           {!currentQuestion && (
             <div className="board row">
               {categories.map((category, categoryId) => (
                 <div className="col" key={categoryId}>
-                  <h2 className="text-secondary text-center">
+                  <h2 className="text-white text-center">
                     {category.name}
                   </h2>
                   {category.questions.map((question, questionId) => (
@@ -204,11 +202,11 @@ function App() {
             <>
               <div className="question flex-grow-1">
                 <h3 className="text-secondary">
-                  {currentCategory.name} ({currentQuestion.type}) for{" "}
-                  {currentQuestion.point}
+                  {currentCategory.name} ({currentQuestion.type}){" "}
+                  {currentQuestion.point} pontért
                 </h3>
-                {currentQuestion.revealed && (
-                  <h1 className="text-white my-8">
+                {(currentQuestion.revealed || admin) && (
+                  <h1 className={`text-white my-8 ${!currentQuestion.revealed && "opacity-50"}`}>
                     {currentQuestion.question}
                   </h1>
                 )}
@@ -247,10 +245,17 @@ function App() {
                 )}
                 {currentQuestion.type !== "ff" &&
                   (currentQuestion.answerRevealed || admin) && (
-                    <div className="d-flex justify-content-center">
-                      <div className="card bg-success h1 p-8">
+                    <div className="d-flex justify-content-center flex-column align-items-center">
+                      <div className={`card bg-success h1 p-8 ${!currentQuestion.answerRevealed && "opacity-50"}`}>
                         <h1 className="m-0">✅ {currentQuestion.answer}</h1>
                       </div>
+                        {currentQuestion.videoId && admin && (
+                          <div className="d-flex align-items-center gap-8">
+                          <iframe width="560" height="315" src={`https://www.youtube.com/embed/${currentQuestion.videoId}?start=${currentQuestion.videoStart}`}
+                           title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen className="mt-8"></iframe>
+                           <div className="text-white mt-8 w-50">{currentQuestion.funfact}</div>
+                          </div>
+                        )}
                     </div>
                   )}
               </div>
@@ -304,7 +309,7 @@ function App() {
           )}
         </div>
         <div className="scores mx-10">
-          <h4 className="text-white">Scores</h4>
+          <h4 className="text-white">Pontok</h4>
           <div className="d-grid score-table gap-2">
             {orderedTeams.map((team) => (
               <>
