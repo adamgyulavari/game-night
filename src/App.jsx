@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { realData } from "./data";
 import DarkVeil from "./components/DarkVeil";
 import { ConfiguredHyperspeed } from "./components/HyperSpeed";
@@ -33,6 +33,9 @@ const getStorage = () => {
 
 function App() {
   const [gameData, setGameData] = useState(null);
+  const [transitionState, setTransitionState] = useState(null);
+  const questionRefs = useRef({});
+  const currentTransitionRef = useRef(null);
   const admin = new URLSearchParams(window.location.search).get("admin");
 
   useEffect(() => {
@@ -55,6 +58,65 @@ function App() {
       setStorage(JSON.stringify(gameData));
     }
   }, [gameData]);
+
+  // Watch for transition triggers from gameData (synced across screens)
+  useEffect(() => {
+    if (!gameData) {
+      return;
+    }
+
+    const { transitioningToCategoryId, transitioningToQuestionId } = gameData;
+    
+    if (transitioningToCategoryId !== null && transitioningToCategoryId !== undefined && 
+        transitioningToQuestionId !== null && transitioningToQuestionId !== undefined) {
+      const transitionKey = `${transitioningToCategoryId}-${transitioningToQuestionId}`;
+      
+      // Prevent duplicate transitions
+      if (currentTransitionRef.current === transitionKey) {
+        return;
+      }
+
+      // Use requestAnimationFrame to ensure DOM is ready
+      requestAnimationFrame(() => {
+        // Find the question element on this screen
+        const questionElement = questionRefs.current[transitionKey];
+        
+        if (questionElement) {
+          currentTransitionRef.current = transitionKey;
+          
+          const rect = questionElement.getBoundingClientRect();
+          const viewportWidth = window.innerWidth;
+          const viewportHeight = window.innerHeight;
+          
+          // Calculate the center of the clicked element relative to viewport
+          const centerX = rect.left + rect.width / 2;
+          const centerY = rect.top + rect.height / 2;
+          
+          // Calculate transform origin as percentage
+          const transformOriginX = (centerX / viewportWidth) * 100;
+          const transformOriginY = (centerY / viewportHeight) * 100;
+          
+          // Store transition data for this screen
+          setTransitionState({
+            startX: rect.left,
+            startY: rect.top,
+            startWidth: rect.width,
+            startHeight: rect.height,
+            transformOriginX,
+            transformOriginY,
+            categoryId: transitioningToCategoryId,
+            questionId: transitioningToQuestionId,
+          });
+
+          // Clear transition state after animation completes
+          setTimeout(() => {
+            setTransitionState(null);
+            currentTransitionRef.current = null;
+          }, 900);
+        }
+      });
+    }
+  }, [gameData?.transitioningToCategoryId, gameData?.transitioningToQuestionId]);
 
   if (!gameData) {
     return null;
@@ -133,6 +195,22 @@ function App() {
     });
   };
 
+  const handleQuestionClick = (categoryId, questionId, _) => {
+    updateGameData({
+      transitioningToCategoryId: categoryId,
+      transitioningToQuestionId: questionId,
+    });
+
+    setTimeout(() => {
+      updateGameData({
+        currentCategoryId: categoryId,
+        currentQuestionId: questionId,
+        transitioningToCategoryId: null,
+        transitioningToQuestionId: null,
+      });
+    }, 630);
+  };
+
   const getBackground = () => {
     if (!currentQuestion) {
       return <DarkVeil />
@@ -154,6 +232,20 @@ function App() {
   return (
     <div style={{ width: '100%', height: '100%', position: 'relative' }} className="bg-black">
       {admin ? <DarkVeil /> : getBackground()}
+      {transitionState && (
+        <div
+          className="question-transition-overlay"
+          style={{
+            position: 'fixed',
+            left: `${transitionState.startX}px`,
+            top: `${transitionState.startY}px`,
+            width: `${transitionState.startWidth}px`,
+            height: `${transitionState.startHeight}px`,
+            transformOrigin: `${transitionState.transformOriginX}% ${transitionState.transformOriginY}%`,
+            zIndex: 9999,
+          }}
+        />
+      )}
       <div className="h-full flex flex-col absolute top-0 left-0 w-full h-full z-10">
         {showX && (
           <div className="over" onClick={() => updateGameData({ showX: false })}>
@@ -211,22 +303,31 @@ function App() {
                     <h2 className="text-white text-center text-3xl font-semibold mb-0">
                       {category.name}
                     </h2>
-                    {category.questions.map((question, questionId) => (
-                      <div
-                        key={questionId}
-                        className={
-                          clsx("backdrop-blur-sm border rounded-full text-white flex p-6 justify-center items-center clickable",
-                          question.played ? "bg-white/0 border-white/10 text-white/30" : "bg-white/10 border-white/50")}
-                        onClick={() => {
-                          updateGameData({
-                            currentCategoryId: categoryId,
-                            currentQuestionId: questionId,
-                          });
-                        }}
-                      >
-                        <h3 className="m-0 text-4xl font-momo">{question.point}</h3>
-                      </div>
-                    ))}
+                    {category.questions.map((question, questionId) => {
+                      const questionKey = `${categoryId}-${questionId}`;
+                      return (
+                        <div
+                          key={questionId}
+                          ref={(el) => {
+                            if (el) {
+                              questionRefs.current[questionKey] = el;
+                            } else {
+                              delete questionRefs.current[questionKey];
+                            }
+                          }}
+                          className={
+                            clsx("backdrop-blur-sm border rounded-full text-white flex p-6 justify-center items-center clickable",
+                            question.played ? "bg-white/0 border-white/10 text-white/30" : "bg-white/10 border-white/50")}
+                          onClick={(e) => {
+                            if (!question.played) {
+                              handleQuestionClick(categoryId, questionId, e);
+                            }
+                          }}
+                        >
+                          <h3 className="m-0 text-4xl font-momo">{question.point}</h3>
+                        </div>
+                      );
+                    })}
                   </>
                 ))}
               </div>
