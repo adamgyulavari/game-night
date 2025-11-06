@@ -295,43 +295,55 @@ function App() {
           </h1>
         </header>
         <div className="flex flex-row flex-grow justify-around gap-8">
-          <div className="flex flex-col flex-grow mx-8">
-            {!currentQuestion && (
-              <div className="grid grid-rows-6 grid-flow-col auto-cols-fr gap-4 items-center">
-                {categories.map((category, categoryId) => (
-                  <>
-                    <h2 className="text-white text-center text-3xl font-semibold mb-0">
-                      {category.name}
-                    </h2>
-                    {category.questions.map((question, questionId) => {
-                      const questionKey = `${categoryId}-${questionId}`;
-                      return (
-                        <div
-                          key={questionId}
-                          ref={(el) => {
-                            if (el) {
-                              questionRefs.current[questionKey] = el;
-                            } else {
-                              delete questionRefs.current[questionKey];
-                            }
-                          }}
-                          className={
-                            clsx("backdrop-blur-sm border rounded-full text-white flex p-6 justify-center items-center clickable",
-                            question.played ? "bg-white/0 border-white/10 text-white/30" : "bg-white/10 border-white/50")}
-                          onClick={(e) => {
-                            if (!question.played) {
-                              handleQuestionClick(categoryId, questionId, e);
-                            }
-                          }}
-                        >
-                          <h3 className="m-0 text-4xl font-momo">{question.point}</h3>
-                        </div>
-                      );
-                    })}
-                  </>
-                ))}
-              </div>
-            )}
+          <div className="flex flex-col flex-grow mx-8 relative">
+            <div 
+              className={clsx(
+                "grid grid-rows-6 grid-flow-col auto-cols-fr gap-4 items-center transition-all duration-300 ease-in-out",
+                currentQuestion 
+                  ? "opacity-0 pointer-events-none absolute inset-0" 
+                  : "opacity-100 pointer-events-auto"
+              )}
+            >
+              {categories.map((category, categoryId) => (
+                <>
+                  <h2 
+                    className="text-white text-center text-3xl font-semibold mb-0 transition-opacity duration-300 ease-in-out opacity-0"
+                    style={!currentQuestion ? { transitionDelay: '0ms', opacity: 1 } : {}}
+                  >
+                    {category.name}
+                  </h2>
+                  {category.questions.map((question, questionId) => {
+                    const questionKey = `${categoryId}-${questionId}`;
+                    const rowIndex = questionId + 1; // Row 0 is header, so questions start at 1
+                    return (
+                      <div
+                        key={questionId}
+                        ref={(el) => {
+                          if (el) {
+                            questionRefs.current[questionKey] = el;
+                          } else {
+                            delete questionRefs.current[questionKey];
+                          }
+                        }}
+                        className={
+                          clsx(
+                            "backdrop-blur-sm border rounded-full text-white flex p-6 justify-center items-center clickable transition-opacity duration-300 ease-in-out opacity-0",
+                            question.played ? "bg-white/0 border-white/10 text-white/30" : "bg-white/10 border-white/50 hover:bg-white/20 hover:scale-105 hover:border-white/70"
+                          )}
+                        style={!currentQuestion ? { transitionDelay: `${rowIndex * 100}ms`, opacity: 1 } : {}}
+                        onClick={(e) => {
+                          if (!question.played) {
+                            handleQuestionClick(categoryId, questionId, e);
+                          }
+                        }}
+                      >
+                        <h3 className="m-0 text-4xl font-momo">{question.point}</h3>
+                      </div>
+                    );
+                  })}
+                </>
+              ))}
+            </div>
             {currentQuestion && (
               <>
                 <div className="question flex-grow">
