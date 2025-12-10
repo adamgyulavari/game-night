@@ -8,13 +8,18 @@ import { ConfiguredAurora } from "./components/Aurora";
 import { ConfiguredPrism } from "./components/Prism";
 import { ConfiguredLightRays } from "./components/LightRays";
 import { clsx } from "clsx";
+import { ImCross } from "react-icons/im";
+import { FaCheck } from "react-icons/fa";
+
 
 const initData = {
   categories: realData.categories,
   currentCategoryId: null,
   currentQuestionId: null,
   showX: false,
+  wrongAnswerCount: 0,
   showSelectTeam: false,
+  activeTeam: null,
   bonusPoint: false,
   teams: {
     'Csapat 1': 0,
@@ -36,7 +41,14 @@ function App() {
   const [transitionState, setTransitionState] = useState(null);
   const questionRefs = useRef({});
   const currentTransitionRef = useRef(null);
+  const buzzerAudioRef = useRef(null);
+  const dingAudioRef = useRef(null);
   const admin = new URLSearchParams(window.location.search).get("admin");
+
+  useEffect(() => {
+    buzzerAudioRef.current = new Audio("/buzzer2.mp3");
+    dingAudioRef.current = new Audio("/ding.mp3");
+  }, []);
 
   useEffect(() => {
     const data = getStorage();
@@ -112,7 +124,7 @@ function App() {
           setTimeout(() => {
             setTransitionState(null);
             currentTransitionRef.current = null;
-          }, 900);
+          }, 1200);
         }
       });
     }
@@ -130,6 +142,8 @@ function App() {
     showSelectTeam,
     teams,
     bonusPoint,
+    wrongAnswerCount,
+    activeTeam,
   } = gameData;
 
   const orderedTeams = Object.keys(teams)
@@ -192,6 +206,7 @@ function App() {
     updateGameData({
       currentCategoryId: null,
       currentQuestionId: null,
+      wrongAnswerCount: 0,
     });
   };
 
@@ -208,7 +223,7 @@ function App() {
         transitioningToCategoryId: null,
         transitioningToQuestionId: null,
       });
-    }, 630);
+    }, 840);
   };
 
   const getBackground = () => {
@@ -228,6 +243,12 @@ function App() {
     return categoryMap[currentCategory.name];
 
   }
+
+  const playDing = () => {
+    if (dingAudioRef.current) {
+      dingAudioRef.current.play().catch(err => console.error("Error playing ding sound:", err));
+    }
+  };
 
   return (
     <div style={{ width: '100%', height: '100%', position: 'relative' }} className="bg-black">
@@ -249,10 +270,14 @@ function App() {
       <div className="h-full flex flex-col absolute top-0 left-0 w-full h-full z-10">
         {showX && (
           <div className="over" onClick={() => updateGameData({ showX: false })}>
-            <div className="center">❌</div>
+            <div className="center flex gap-2">
+              {Array(wrongAnswerCount).fill(null).map((_, index) => (
+                <ImCross key={index} className="text-red-500" size={250} />
+              ))}
+            </div>
           </div>
         )}
-        {showSelectTeam && (
+        {showSelectTeam && admin && (
           <div className="over">
             <div className="bg-white rounded-lg shadow-md p-8">
               <h4 className="text-xl font-semibold mb-4">Select the team who scores the point</h4>
@@ -269,7 +294,7 @@ function App() {
                       updateTeamScore(teamName, currentQuestion.point);
                       updateCurrentQuestion({ played: true });
                       backToBoard();
-                      updateGameData({ showSelectTeam: false });
+                      updateGameData({ showSelectTeam: false, activeTeam: teamName });
                     }
                   }}
                 >
@@ -286,7 +311,7 @@ function App() {
           </div>
         )}
         <header className="m-5">
-          <h1 className="text-white m-5 text-center text-6xl">
+          <h1 className="text-white m-5 text-center text-6xl drop-shadow-[0_0_10px_rgba(168,85,247,0.9)]">
             {currentQuestion ? `${currentCategory.name} ${currentQuestion.point} pontért` : "Játék és Muzsika 120 percben"}
             {admin && currentQuestion && (
               <span className="text-gray-400 text-xl ml-4">
@@ -357,9 +382,9 @@ function App() {
                       {currentQuestion.answers.map((answer, answerId) => (
                         <div
                           key={answerId}
-                          className={clsx("rounded-lg shadow-md flex flex-row justify-between p-4 items-center",
+                          className={clsx("rounded-lg shadow-md flex flex-row justify-between p-4 items-center transition-all duration-300 ease-out",
                             !answer.revealed && "bg-white/40",
-                            answer.revealed && "bg-white/80"
+                            answer.revealed && "revealed"
                           )}
                         >
                           <h4 className="m-4 text-2xl">
@@ -371,6 +396,7 @@ function App() {
                               disabled={answer.revealed}
                               className="px-4 py-2 bg-yellow-600 text-white rounded hover:bg-yellow-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                               onClick={() => {
+                                playDing();
                                 updateAnswer(answerId, { revealed: true });
                               }}
                             >
@@ -390,7 +416,7 @@ function App() {
                     (currentQuestion.answerRevealed || admin) && (
                       <div className="flex justify-center flex-col items-center">
                         <div className={`bg-green-600 text-white text-4xl font-bold p-8 rounded-lg shadow-md ${!currentQuestion.answerRevealed && "opacity-50"}`}>
-                          <h1 className="m-0">✅ {currentQuestion.answer}</h1>
+                          <h1 className="m-0 flex items-center"><FaCheck className="text-white mr-6" size={50} /> {currentQuestion.answer}</h1>
                         </div>
                         {currentQuestion.videoId && admin && (
                           <div className="flex items-center gap-8 mt-8">
@@ -422,6 +448,7 @@ function App() {
                           }
                           className="px-4 py-2 bg-yellow-500 text-white rounded hover:bg-yellow-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed mr-5"
                           onClick={() => {
+                            playDing();
                             updateCurrentQuestion({ answerRevealed: true });
                           }}
                         >
@@ -462,7 +489,12 @@ function App() {
                     </div>
                     <button
                       className="px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700 transition-colors"
-                      onClick={() => updateGameData({ showX: true })}
+                      onClick={() => {
+                        if (buzzerAudioRef.current) {
+                          buzzerAudioRef.current.play().catch(err => console.error("Error playing buzzer sound:", err));
+                        }
+                        updateGameData({ showX: true, wrongAnswerCount: wrongAnswerCount + 1 });
+                      }}
                     >
                       Show X
                     </button>
@@ -472,16 +504,16 @@ function App() {
             )}
           </div>
           <div className="mx-10 min-w-[200px]">
-            <div className="flex flex-col justify-center items-center p-4 rounded-[40px] bg-gradient-to-r from-purple-500/30 to-purple-800/30">
+            <div className="flex flex-col justify-center items-center">
               <h4 className="text-white text-xl text-center font-semibold mb-4 mt-0">Pontok</h4>
-              <div className="grid grid-cols-[1fr_2fr] gap-2 text-lg">
+              <div className="text-lg">
                 {orderedTeams.map((team, index) => (
-                  <React.Fragment key={index}>
-                    <div className="text-white/50 flex justify-end items-center pr-2 drop-shadow-[0_0_15px_rgba(168,85,247,0.8)]">
+                  <div key={index} className={clsx("cursor-pointer p-2 m-2 flex flex-col justify-center items-center rounded-3xl bg-gradient-to-r from-purple-500/30 to-purple-800/30 min-w-[200px] border-2", activeTeam === team.name ? "border-white from-purple-500/50 to-pink-500/50" : "border-white/0")} onClick={() => updateGameData({ activeTeam: team.name })}>
+                    <div className="text-white/70 font-semibold">{team.name}</div>
+                    <div className="text-white font-momo font-bold text-4xl drop-shadow-[0_0_15px_rgba(168,85,247,0.8)]">
                       {team.score}
                     </div>
-                    <div className="text-white font-semibold">{team.name}</div>
-                  </React.Fragment>
+                  </div>
                 ))}
               </div>
             </div>

@@ -122,13 +122,33 @@
     background: white;
     border-radius: 9999px;
     pointer-events: none;
-    animation: questionTransition 0.9s ease-in-out forwards;
+    animation: questionTransition 1.2s ease-in-out forwards;
   }
 
   @keyframes questionTransition {
     0% {
       transform: scale(1);
+      opacity: 0.3;
+      border-radius: 9999px;
+    }
+    8% {
+      opacity: 1;
+    }
+    16% {
+      opacity: 0.3;
+    }
+    24% {
+      opacity: 1;
+      background-color: white;
+    }
+    32% {
       opacity: 0.5;
+      transform: scale(1);
+      background-color: black;
+    }
+    40% {
+      transform: scale(1.2);
+      opacity: 0.7;
       border-radius: 9999px;
     }
     50% {
@@ -140,11 +160,13 @@
       transform: scale(30);
       opacity: 1;
       border-radius: 20px;
+      background-color: black;
     }
     85% {
       transform: scale(40);
       opacity: 1;
       border-radius: 0;
+      background-color: black;
     }
     100% {
       transform: scale(45);
@@ -162,5 +184,26 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+.revealed {
+  animation: answerReveal 500ms ease-out forwards;
+}
+
+@keyframes answerReveal {
+  0% {
+    background-color: white;
+    opacity: 0.5;
+  }
+  50% {
+    background-color: #22c55e;
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+  100% {
+    background-color: white;
+    opacity: 0.8;
+    transform: scale(1);
   }
 }
