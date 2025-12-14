@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useRef } from "react";
 import { realData } from "./data";
+import ReactPlayer from "react-player";
 import DarkVeil from "./components/DarkVeil";
 import { ConfiguredHyperspeed } from "./components/HyperSpeed";
 import { ConfiguredParticles } from "./components/Particles";
@@ -21,10 +22,11 @@ const initData = {
   showSelectTeam: false,
   activeTeam: null,
   bonusPoint: false,
+  timer: null,
   teams: {
-    'Csapat 1': 0,
-    'Csapat 2': 0,
-    'Csapat 3': 0,
+    'Dalhenger': 0,
+    'Holnap ugyanitt': 0,
+    'MAMI': 0,
   },
 };
 
@@ -39,16 +41,75 @@ const getStorage = () => {
 function App() {
   const [gameData, setGameData] = useState(null);
   const [transitionState, setTransitionState] = useState(null);
+  const [activeVideo, setActiveVideo] = useState(null);
   const questionRefs = useRef({});
   const currentTransitionRef = useRef(null);
   const buzzerAudioRef = useRef(null);
   const dingAudioRef = useRef(null);
+  const questionAudioRef = useRef(null);
+  const playerRef = useRef(null);
   const admin = new URLSearchParams(window.location.search).get("admin");
 
   useEffect(() => {
     buzzerAudioRef.current = new Audio("/buzzer2.mp3");
     dingAudioRef.current = new Audio("/ding.mp3");
+    questionAudioRef.current = new Audio("/question.mp3");
   }, []);
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.code === 'Space') {
+        e.preventDefault();
+        if (playerRef.current) {
+          playerRef.current.pause();
+        }
+        setGameData((prev) => prev ? { ...prev, timer: 10 } : prev);
+      } else if (e.code === 'KeyP') {
+        e.preventDefault();
+        if (playerRef.current) {
+          playerRef.current.play();
+        }
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
+  // Timer countdown (only admin controls the countdown)
+  useEffect(() => {
+    if (!admin || !gameData?.timer || gameData.timer <= 0) return;
+
+    const interval = setInterval(() => {
+      setGameData((prev) => {
+        if (!prev || prev.timer === null || prev.timer <= 1) {
+          return prev ? { ...prev, timer: null } : prev;
+        }
+        return { ...prev, timer: prev.timer - 1 };
+      });
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, [admin, gameData?.timer]);
+
+  useEffect(() => {
+    if (!gameData) return;
+    
+    const { categories, currentCategoryId, currentQuestionId } = gameData;
+    const currentCategory = currentCategoryId !== null ? categories[currentCategoryId] : null;
+    const currentQuestion = currentQuestionId !== null && currentCategory
+      ? currentCategory.questions[currentQuestionId]
+      : null;
+
+    if (currentQuestion?.videoId) {
+      if (!activeVideo || activeVideo.videoId !== currentQuestion.videoId) {
+        setActiveVideo({
+          videoId: currentQuestion.videoId,
+          videoStart: currentQuestion.videoStart || 0,
+        });
+      }
+    }
+  }, [gameData, activeVideo]);
 
   useEffect(() => {
     const data = getStorage();
@@ -211,6 +272,11 @@ function App() {
   };
 
   const handleQuestionClick = (categoryId, questionId, _) => {
+    if (questionAudioRef.current) {
+      questionAudioRef.current.currentTime = 0;
+      questionAudioRef.current.play().catch(err => console.error("Error playing question sound:", err));
+    }
+    
     updateGameData({
       transitioningToCategoryId: categoryId,
       transitioningToQuestionId: questionId,
@@ -373,9 +439,20 @@ function App() {
               <>
                 <div className="question flex-grow">
                   {(currentQuestion.revealed || admin) && (
-                    <h1 className={`text-white my-8 text-4xl font-bold ${!currentQuestion.revealed && "opacity-50"}`}>
+                    <h1 className={`text-white my-8 text-4xl font-bold [text-shadow:_0_0_10px_rgba(0,0,0,0.9),_0_0_20px_rgba(0,0,0,0.8),_0_0_40px_rgba(0,0,0,0.7),_2px_2px_4px_rgba(0,0,0,1)] ${!currentQuestion.revealed && "opacity-50"}`}>
                       {currentQuestion.question}
                     </h1>
+                  )}
+                  {gameData.timer !== null && (
+                    <div className="w-full max-w-2xl mx-auto mb-8">
+                      <div className="h-4 bg-white/20 rounded-full overflow-hidden">
+                        <div
+                          className="h-full bg-gradient-to-r from-yellow-400 to-red-500 rounded-full transition-all duration-1000 ease-linear"
+                          style={{ width: `${(gameData.timer / 10) * 100}%` }}
+                        />
+                      </div>
+                      <div className="text-white text-center text-2xl font-bold mt-2">{gameData.timer}</div>
+                    </div>
                   )}
                   {currentQuestion.revealed && currentQuestion.type === "ff" && (
                     <div className="grid gap-5 answer-container">
@@ -414,25 +491,12 @@ function App() {
                   )}
                   {currentQuestion.type !== "ff" &&
                     (currentQuestion.answerRevealed || admin) && (
-                      <div className="flex justify-center flex-col items-center">
+                      <div className="flex justify-center flex-col items-center max-w-[800px]">
                         <div className={`bg-green-600 text-white text-4xl font-bold p-8 rounded-lg shadow-md ${!currentQuestion.answerRevealed && "opacity-50"}`}>
                           <h1 className="m-0 flex items-center"><FaCheck className="text-white mr-6" size={50} /> {currentQuestion.answer}</h1>
                         </div>
-                        {currentQuestion.videoId && admin && (
-                          <div className="flex items-center gap-8 mt-8">
-                            <iframe
-                              width="560"
-                              height="315"
-                              src={`https://www.youtube.com/embed/${currentQuestion.videoId}?start=${currentQuestion.videoStart}`}
-                              title="YouTube video player"
-                              frameBorder="0"
-                              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                              referrerPolicy="strict-origin-when-cross-origin"
-                              allowFullScreen
-                              className="mt-8"
-                            ></iframe>
-                            <div className="text-white mt-8 w-1/2">{currentQuestion.funfact}</div>
-                          </div>
+                        {currentQuestion.funfact && admin && (
+                          <div className="text-white mt-3 text-xl">{currentQuestion.funfact}</div>
                         )}
                       </div>
                     )}
@@ -486,7 +550,6 @@ function App() {
                       >
                         Back
                       </button>
-                    </div>
                     <button
                       className="px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700 transition-colors"
                       onClick={() => {
@@ -498,6 +561,7 @@ function App() {
                     >
                       Show X
                     </button>
+                    </div>
                   </div>
                 )}
               </>
@@ -519,6 +583,30 @@ function App() {
             </div>
           </div>
         </div>
+        {activeVideo && admin && (
+          <div className="fixed bottom-4 right-4 z-50 flex items-start gap-4 bg-black/80 p-4 rounded-lg">
+            <ReactPlayer
+              ref={playerRef}
+              key={activeVideo.videoId}
+              src={`https://www.youtube.com/watch?v=${activeVideo.videoId}`}
+              controls
+              width={400}
+              height={225}
+              onEnded={() => setActiveVideo(null)}
+              config={{
+                youtube: {
+                  start: activeVideo.videoStart || 0,
+                },
+              }}
+            />
+            <button
+              className="px-3 py-1 bg-red-600 text-white text-sm rounded hover:bg-red-700 transition-colors"
+              onClick={() => setActiveVideo(null)}
+            >
+              Close
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );
