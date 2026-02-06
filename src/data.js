@@ -1,654 +1,720 @@
-const fakeData = {
-  categories: [
-    {
-      name: "Folytatás",
-      questions: [
-        {
-          type: "trivia",
-          played: false,
-          revealed: false,
-          question: "How old is the president?",
-          answer: "42",
-          answerRevealed: false,
-          point: 100,
-        },
-        {
-          type: "ff",
-          played: false,
-          revealed: false,
-          question: "Name the Polygence teams!",
-          point: 200,
-          answers: [
-            {
-              revealed: false,
-              answer: "alma",
-              points: 75,
-            },
-            {
-              revealed: false,
-              answer: "barack",
-              points: 55,
-            },
-            {
-              revealed: false,
-              answer: "citrom",
-              points: 35,
-            },
-          ],
-        },
-        {
-          type: "number",
-          played: false,
-          revealed: false,
-          question: "Guess my favorite number!",
-          point: 300,
-          answer: "69",
-          answerRevealed: false,
-        },
-        {
-          type: "ff",
-          played: false,
-          revealed: false,
-          question: "Name the Polygence teams!",
-          point: 400,
-          answers: [
-            {
-              revealed: false,
-              answer: "alma",
-              points: 75,
-            },
-            {
-              revealed: false,
-              answer: "barack",
-              points: 55,
-            },
-            {
-              revealed: false,
-              answer: "citrom",
-              points: 35,
-            },
-          ],
-        },
-        {
-          type: "trivia",
-          played: false,
-          revealed: false,
-          question: "How old is the president?",
-          answer: "42",
-          point: 500,
-          answerRevealed: false,
-        },
-      ],
-    },
-  ],
+// Category colors - distinct pastel but strong
+const categoryColors = {
+  "Spot the fake": "#FF6B6B", // Coral red
+  Puns: "#9B59B6", // Purple
+  Statistics: "#1ABC9C", // Teal
+  "Who's Hungary?": "#F39C12", // Orange
+  Unique: "#3498DB", // Sky blue
+  "Just do it": "multicolor", // Special - uses all colors as pie
 };
 
-const fakeCategories = [
-  fakeData.categories[0],
-  fakeData.categories[0],
-  fakeData.categories[0],
-  fakeData.categories[0],
-  fakeData.categories[0],
-];
+// All colors for the pie chart center circle
+const allColors = ["#FF6B6B", "#9B59B6", "#1ABC9C", "#F39C12", "#3498DB"];
 
 const realData = {
   categories: [
+    // Pentagon positions (0-4)
     {
-      name: "Folytatás",
+      name: "Spot the fake",
+      color: categoryColors["Spot the fake"],
       questions: [
         {
-          type: "trivia",
+          type: "multiple_choice",
           played: false,
           revealed: false,
-          question: `Magyarok! Férfiak és asszonyok!\n
-                      Hallgassátok Koppány vezért!\n
-                      Nem kérdem én, anyád hol szült világra\n
-                      Nem kérdem én, apád ki volt`,
-          answer: `Csak annyit kérdezek, a válaszra várva:\n
-Rabok legyünk vagy szabadok?`,
-          videoId: "dcs0du0_110",
-          videoStart: 36,
+          question: "Which is the REAL Polygence project title?",
+          options: [
+            "A Bayou Framework for Parameter Estimation: A History of New Orleans' Bourbon Street",
+            "A Bayesian Framework for Parameter Estimation: Application to the First Black Hole Merger GW150914",
+          ],
+          answer:
+            "A Bayesian Framework for Parameter Estimation: Application to the First Black Hole Merger GW150914",
           answerRevealed: false,
-          point: 100,
-          funfact: "Az István, a király az első és máig legmeghatározóbb magyar rockopera, amelyet Szörényi Levente és Bródy János alkotott 1983-ban. A történet a kereszténység felvétele idején játszódik, István (a nyugati típusú állam megteremtője) és a pogány hitet képviselő Koppány herceg történelmi-politikai és ideológiai küzdelmét állítja szembe, ezzel generációk számára tette emlékezetessé a nemzetalapítás dilemmáit."
         },
         {
-          type: "trivia",
+          type: "multiple_choice",
           played: false,
           revealed: false,
-          question: `Lehet, létezik ő is,\n
-aki többre képes az embernél.\n
-Egyszer ismeretlen távolba vágyom,\n
-máskor megriaszt egy álom,`,
-          answer: `hogy a hang,\n
-hogy a csend,\n
-hogy a fény,\n
-hogy a tűz,\n
-már nem vigyáz e cseppnyi földre,\n
-s el kell mennünk mindörökre.`,
-          videoId: "5ffxT7Q_whE",
-          videoStart: 37,
-          point: 200,
+          question: "Which is the REAL Polygence project title?",
+          options: [
+            "My love of Star Wars: Exploring the Inner Worlds of Characters",
+            "My love of Star Trek: Exploring the Inner Worlds of Characters",
+          ],
+          answer: "My love of Star Wars: Exploring the Inner Worlds of Characters",
           answerRevealed: false,
-          funfact: "A félig mese, félig musical műfajú A padlás Presser Gábor, Sztevanovity Dusán és Horváth Péter mára klasszikussá érett darabja, amely a budapesti Vígszínházban 1988-as bemutatója óta töretlen sikerrel fut. A cselekmény egy elhagyott padláson játszódik, ahol egy tudós (Rádiós) és elfeledett, a túlvilágra vágyó mesebeli szellemek találkoznak, miközben egy gengszter (Barrabás) és a rendőrök kereszttüzébe kerülnek. A darab a hit, a szeretet és az elvágyódás egyetemes üzenetét közvetíti olyan ikonikus dalokon keresztül, mint a Fényév távolság és a Varázskönyv."
         },
         {
-          type: "trivia",
+          type: "multiple_choice",
           played: false,
           revealed: false,
-          question: `Először is, elő a régi elvvel!
-Először üss, és utána nyelvelj!
-Így a tuti hatás nem marad el.`,
-          answer: `Egy jó ütés nagy csodákra képes,
-Kitüntetés, csillagokkal ékes.`,
+          question: "Which is the REAL Polygence project title?",
+          options: [
+            "Gut Microbiomes affect forever chemicals",
+            "Effects of forever chemicals on gut microbiome",
+          ],
+          answer: "Effects of forever chemicals on gut microbiome",
           answerRevealed: false,
-          videoId: "He6F6Be9KyY",
-          videoStart: 42,
-          funfact: 'A dzsungel könyve a Dés László – Geszti Péter szerzőpáros hosszú időn át legsikeresebb magyar musicalje, amely dalai a "Beindul a pofonofon" és a "Mit adhatnék?" azonnal rádiós slágerekké váltak, és a darab a mai napig több mint 1000 előadást ért meg a Pesti Színházban (Vígszínház), ami a magyar színháztörténet egyik rekordja.',
-          point: 300,
         },
         {
-          type: "trivia",
+          type: "multiple_choice",
           played: false,
           revealed: false,
-          question: `Szegény fiúk ott legfelül
-Talpig aranyban, de tök egyedül
-A hatalom nyűg, csak ostoba lánc
-Amíg itt lenn folyton szabad a tánc!`,
-          answer: `Mámort hoz és kéjjel kínál minden száj és bájos szempár
-Csók ha csattan, láb ha röppen, nadrág csusszan, ágyú dörren`,
+          question: "Which is the REAL Polygence project title?",
+          options: [
+            "Finding relationships between data",
+            "Dates and Data: Finding Relationships",
+          ],
+          answer: "Finding relationships between data",
           answerRevealed: false,
-          videoId: "cVWzQoYeg-A",
-          videoStart: 73,
-          funfact: 'A Rómeó és Júlia (eredetileg francia musical) 2004-ben forradalmasította a magyar zenés színházi életet azzal, hogy Shakespeare klasszikus tragédiáját modern rock-pop slágerekkel ("Szívből szeretni", "Lehetsz király") és látványos, kortárs koreográfiával adaptálta, egyedülálló, francia stílusú produkciót teremtve.',
-          point: 400,
         },
-
         {
-          type: "minigame",
+          type: "multiple_choice",
           played: false,
           revealed: false,
-          question: "Egysorosok: Mi történik, ha egy Disney hercegnő betölti a 40-et?",
-          answer: "-",
-          point: 500,
+          question: "Which is the REAL Polygence project title?",
+          options: [
+            "Patterns in black-hole merger events from LEGO",
+            "Patterns in black-hole merger events from LIGO",
+          ],
+          answer: "Patterns in black-hole merger events from LIGO",
           answerRevealed: false,
-          videoId: "bESGLojNYSo",
-          videoStart: 0,
+        },
+        {
+          type: "multiple_choice",
+          played: false,
+          revealed: false,
+          question: "Which is the REAL Polygence project title?",
+          options: [
+            "How can AI technology assist in improving the technique of a lacrosse shot?",
+            "How can AI technology assist in improving the technique of a tequila shot?",
+          ],
+          answer: "How can AI technology assist in improving the technique of a lacrosse shot?",
+          answerRevealed: false,
+        },
+        {
+          type: "multiple_choice",
+          played: false,
+          revealed: false,
+          question: "Which is the REAL Polygence project title?",
+          options: [
+            "Using image similarity metrics to discriminate between WALL-E film clips and original art",
+            "Using image similarity metrics to discriminate between DALL-E generated art and original art",
+          ],
+          answer:
+            "Using image similarity metrics to discriminate between DALL-E generated art and original art",
+          answerRevealed: false,
+        },
+        {
+          type: "multiple_choice",
+          played: false,
+          revealed: false,
+          question: "Which is the REAL Polygence project title?",
+          options: [
+            "Creating Music Recommendation Systems using Euclidean Distance and K-Means Clustering",
+            "Creating Music Recommendation Systems using Euclidean Distance and K-Pop Culture",
+          ],
+          answer:
+            "Creating Music Recommendation Systems using Euclidean Distance and K-Means Clustering",
+          answerRevealed: false,
+        },
+        {
+          type: "multiple_choice",
+          played: false,
+          revealed: false,
+          question: "Which is the REAL Polygence project title?",
+          options: [
+            "The Papa, the Bopa and Bipeds",
+            "The Pipa, Bipa and Biwa",
+          ],
+          answer: "The Pipa, Bipa and Biwa",
+          answerRevealed: false,
+        },
+        {
+          type: "multiple_choice",
+          played: false,
+          revealed: false,
+          question: "Which is the REAL Polygence project title?",
+          options: [
+            "To what degree is Synthetic Spider Silk a better alternative to a graft in ligament reconstruction surgery?",
+            "To what degree is Synthetic Luzon Peacock Swallowtail Silk a better alternative to a graft in ligament reconstruction surgery?",
+          ],
+          answer:
+            "To what degree is Synthetic Spider Silk a better alternative to a graft in ligament reconstruction surgery?",
+          answerRevealed: false,
         },
       ],
     },
     {
-      name: "Szívecske",
-      questions: [
-        {
-          type: "minigame",
-          played: false,
-          revealed: false,
-          question: "Egysorosok: Háziállataink titkos gondolatai.",
-          answer: "-",
-          answerRevealed: false,
-          point: 100,
-          videoId: "_ZLwf1__z-Y",
-        },
-        {
-          type: "ff",
-          played: false,
-          revealed: false,
-          question: "Melyik budapesti színházba vásárolnál legszivesebben jegyet?",
-          point: 200,
-          answers: [
-            {
-              revealed: false,
-              answer: "Madách",
-              points: 28,
-            },
-            {
-              revealed: false,
-              answer: "Centrál",
-              points: 22,
-            },
-            {
-              revealed: false,
-              answer: "Vígszínház",
-              points: 14,
-            },
-            {
-              revealed: false,
-              answer: "Radnóti Miklós",
-              points: 13,
-            },
-            {
-              revealed: false,
-              answer: "Katona József",
-              points: 8,
-            },
-            {
-              revealed: false,
-              answer: "Örkény",
-              points: 6,
-            },
-            {
-              revealed: false,
-              answer: "Mindegyikbe",
-              points: 5,
-            }
-          ],
-        },
-        {
-          type: "ff",
-          played: false,
-          revealed: false,
-          question: "Mikor mondod a partnerednek, hogy legyen csendben?",
-          point: 300,
-          answers: [
-            {
-              revealed: false,
-              answer: "tv nézés közben",
-              points: 49,
-            },
-            {
-              revealed: false,
-              answer: "templomban",
-              points: 12,
-            },
-            {
-              revealed: false,
-              answer: "alvás / szundi közben",
-              points: 11,
-            },
-            {
-              revealed: false,
-              answer: "szex közben",
-              points: 7,
-            },
-            {
-              revealed: false,
-              answer: "állandóan",
-              points: 3,
-            },
-          ],
-        },
-        {
-          type: "ff",
-          played: false,
-          revealed: false,
-          question: "Mivel szeret menőzni egy pasi egy másik pasi előtt?",
-          point: 400,
-          answers: [
-            {
-              revealed: false,
-              answer: "kocsi / járgány",
-              points: 48,
-            },
-            {
-              revealed: false,
-              answer: "nő / csaj",
-              points: 16,
-            },
-            {
-              revealed: false,
-              answer: "barkács eszközök",
-              points: 7,
-            },
-            {
-              revealed: false,
-              answer: "pénztárca / számla egyenleg",
-              points: 5,
-            },
-            {
-              revealed: false,
-              answer: "izmok / kockahas",
-              points: 4,
-            },
-          ],
-        },
-        {
-          type: "ff",
-          played: false,
-          revealed: false,
-          question: "Mit csinálnál ha a tengerparton elveszne a fürdőruhád?",
-          point: 500,
-          answers: [
-            {
-              revealed: false,
-              answer: "törölköző",
-              points: 48,
-            },
-            {
-              revealed: false,
-              answer: "karok keresztbe",
-              points: 17,
-            },
-            {
-              revealed: false,
-              answer: "hazafutás",
-              points: 13,
-            },
-            {
-              revealed: false,
-              answer: "semmit / kiélvezi",
-              points: 7,
-            },
-            {
-              revealed: false,
-              answer: "be a vízbe!",
-              points: 6,
-            },
-            {
-              revealed: false,
-              answer: "sír / sikít",
-              points: 3,
-            },
-            { 
-              revealed: false,
-              answer: "hínárbikini",
-              points: 2,
-            },
-            {
-              revealed: false,
-              answer: "elpirul",
-              points: 2,
-            }
-          ],
-        },
-        
-
-      ],
-    },
-    {
-      name: "És a színpadon!",
+      name: "Puns",
+      color: categoryColors["Puns"],
       questions: [
         {
           type: "trivia",
           played: false,
           revealed: false,
-          question: "Ki az előadó? Bónusz: Mi a szám címe?",
-          answer: "Szandi - Szerelmes szívek",
-          videoId: "-6Ol_NYCF1A",
-          videoStart: 8,
+          question: "Whose name is a homophone for a kind of alcohol?",
+          answer: "Jin",
           answerRevealed: false,
-          point: 100,
-          funfact: "A Szerelmes szívek Fenyő Miklós szerzeménye, amely Szandi 1991-ben kiadott harmadik albumának címadó dala és egyben a róla szóló, azonos című zenés filmvígjáték betétdala. A dal a '90-es évek elejének jellegzetes, fülbemászó tinipop slágere, mely a naiv, első szerelmek témáját dolgozza fel, és hozzájárult ahhoz, hogy Szandi – minden idők legfiatalabb platinalemezes előadójaként – valódi tini-idollá váljon."
         },
         {
           type: "trivia",
           played: false,
           revealed: false,
-          question: "Ki az előadó? Bónusz: Mi a szám címe?",
-          answer: "Belga - Nemzeti Hip Hop",
-          videoId: "jS-jSTVt670",
-          videoStart: 44,
+          question: "What do you call an invasive Hungarian insect?",
+          answer: "Buda-Pest",
           answerRevealed: false,
-          point: 200,
-          funfact: "A magyar rap szatírikus himnusza, amely élesen, de humorosan figurázza ki a 2000-es évek elején feltörekvő, a nyugati rap kultúrát magyaros motívumokkal és nacionalista sztereotípiákkal összekeverő, népi-nemzeti retorikát. A dal, amelyben olyan figurák szerepelnek, mint a Trianontagadó Tibi vagy a Darutollas föveget viselő rapper, kultikus jelentőségűvé vált a magyar underground popkultúrában, mint a hazai rap-trendek görbe tükre."
-        },
-        {
-          type: "minigame",
-          played: false,
-          revealed: false,
-          question: "Egysorosok: Dolgok, amiket nem szeretnél hallani egy első randin?",
-          point: 300,
-          answer: "-",
-          answerRevealed: false,
-          videoId: "ArTbyFQpQ_8",
-          videoStart: 0,
         },
         {
           type: "trivia",
           played: false,
           revealed: false,
-          question: "Ki az előadó? Bónusz: Mi a szám címe?",
-          answer: "Azahriah - introvertált dal",
-          videoId: "L99hpL5rLrs",
-          videoStart: 26,
+          question: "What Polygence program would a group of whales sign up for?",
+          answer: "Pod",
           answerRevealed: false,
-          point: 400,
-          funfact: "Baukó Attila egyik legnépszerűbb száma, amely az elmúlt években berobbant új generációs alternatív popzene himnusza lett. A dal a bezárkózás, a krízisben lévő egzisztencia és a társadalmi elvárások elől való menekülés témáját dolgozza fel egy rendkívül személyes, őszinte szöveggel (chilis Sobát zabálok a szobában), ami a fiatalok tömegei számára tette azonnal felismerhetővé és kultikus darabbá."
         },
         {
           type: "trivia",
           played: false,
           revealed: false,
-          question: "Ki az előadó? Bónusz: Mi a szám címe?",
-          answer: "Wellhello - Rakpart",
-          videoId: "HUp0WTVi55Y",
-          videoStart: 15,
+          question:
+            "Janos' youngest son has an adorable name/nickname. Name the home of the famous animal who shared that name.",
+          answer: "Seaworld / San Diego",
           answerRevealed: false,
-          point: 500,
-          funfact: "A dal a 2014-es nyári éjszakák, a Dunapart, a fiatalos bulizás és a felszabadult, gondtalan életérzés himnusza, amely a rap és pop fúziójával, valamint rendkívül fülbemászó refrénjével (Szív, tüdő, máj, mindenem a tiéd) évekre bebetonozta a duót a hazai rádiók élvonalába."
+        },
+        {
+          type: "trivia",
+          played: false,
+          revealed: false,
+          question: "What would be the Dev Team's favorite 2013 song from Ylvis?",
+          answer: "What does the (green) fox say?",
+          answerRevealed: false,
+        },
+        {
+          type: "trivia",
+          played: false,
+          revealed: false,
+          question:
+            "Tired of being compared to the athlete, the star of Sinners is changing the spelling of his last name. What is an equally great way to spell that name?",
+          answer: "Geordyn",
+          answerRevealed: false,
+        },
+        {
+          type: "trivia",
+          played: false,
+          revealed: false,
+          question: "Whose staff Spotlight featured their own doppelganger's photo?",
+          answer: "Istvan",
+          answerRevealed: false,
+        },
+        {
+          type: "trivia",
+          played: false,
+          revealed: false,
+          question:
+            "In a few years, Polygence will be lucrative enough to have their own private jet. Who would captain that plane?",
+          answer: "PolyPilot",
+          answerRevealed: false,
+        },
+        {
+          type: "trivia",
+          played: false,
+          revealed: false,
+          question: "On the Polygence website's staff page, who is the last person to appear?",
+          answer: "Kevin Wong",
+          answerRevealed: false,
         },
       ],
     },
     {
-      name: "Mellékes",
+      name: "Statistics",
+      color: categoryColors["Statistics"],
       questions: [
         {
-          type: "ff",
+          type: "multiple_choice",
           played: false,
           revealed: false,
-          question: "Melyik a legjellemzőbb kellék, amit biztosan látunk minden színpadon?",
-          point: 100,
-          answers: [
-            {
-              revealed: false,
-              answer: "szék",
-              points: 53,
-            },
-            {
-              revealed: false,
-              answer: "függöny",
-              points: 18,
-            },
-            {
-              revealed: false,
-              answer: "asztal",
-              points: 12,
-            },
-            {
-              revealed: false,
-              answer: "kanapé / fotel",
-              points: 7,
-            },
-            {
-              revealed: false,
-              answer: "háttér / díszlet",
-              points: 5,
-            },
-            {
-              revealed: false,
-              answer: "mikrofon",
-              points: 3,
-            },
+          question: "How many mentors are currently 'accepted' and profile approved?",
+          options: [
+            { text: "788" },
+            { text: "2,684" },
+            { text: "3,333" },
+            { text: "4,919" },
           ],
-        },
-        {
-          type: "minigame",
-          played: false,
-          revealed: false,
-          question: "Egysorosok: Az igazi indok, amiért az ember inkább az önkiszolgáló kasszát választja.",
-          answer: "-",
-          point: 200,
+          answer: "2,684",
           answerRevealed: false,
-          videoId: "5NV6Rdv1a3I",
         },
         {
-          type: "ff",
+          type: "multiple_choice",
           played: false,
           revealed: false,
-          question: "Nevezz meg egy szakmát, ami közvetlenül kapcsolódik a színházhoz, de nem színész!",
-          point: 300,
-          answers: [
-            {
-              revealed: false,
-              answer: "rendező",
-              points: 36,
-            },
-            {
-              revealed: false,
-              answer: "dramaturg / író",
-              points: 23,
-            },
-            {
-              revealed: false,
-              answer: "súgó / ügyelő",
-              points: 19,
-            },
-            {
-              revealed: false,
-              answer: "hang / fény technikus",
-              points: 13,
-            },
-            {
-              revealed: false,
-              answer: "jelmeztervező",
-              points: 7,
-            },
-            {
-              revealed: false,
-              answer: "kellékes",
-              points: 2,
-            },
+          question: "What is the top subject area (parent tag) most common among mentors?",
+          options: [
+            { text: "Biology", detail: "(834)" },
+            { text: "Computer Science", detail: "(447)" },
+            { text: "Psychology", detail: "(363)" },
+            { text: "Social Science", detail: "(395)" },
           ],
+          answer: "Biology",
+          answerRevealed: false,
         },
         {
-          type: "ff",
+          type: "multiple_choice",
           played: false,
           revealed: false,
-          question: "Nevezz meg egy írót/költőt, akiről neveztek el utcát!",
-          point: 400,
-          answers: [
-            {
-              revealed: false,
-              answer: "Petőfi Sándor",
-              points: 34,
-            },
-            {
-              revealed: false,
-              answer: "József Attila",
-              points: 27,
-            },
-            {
-              revealed: false,
-              answer: "Ady Endre",
-              points: 19,
-            },
-            {
-              revealed: false,
-              answer: "Radnóti Miklós",
-              points: 12,
-            },
-            {
-              revealed: false,
-              answer: "Arany János",
-              points: 5,
-            },
+          question: "What's the average time it takes to go from a student registration to the student journey being completed (all projects are completed, excluding pods)?",
+          options: [
+            { text: "98 days" },
+            { text: "123 days" },
+            { text: "212 days" },
+            { text: "261 days" },
           ],
+          answer: "261 days",
+          answerRevealed: false,
         },
-
         {
-          type: "ff",
+          type: "trivia",
           played: false,
           revealed: false,
-          question: "Mi az első dolog, amit egy színész a függöny legördülése után tesz?",
-          point: 500,
-          answers: [
-            {
-              revealed: false,
-              answer: "kifújja a levegőt / sóhajt",
-              points: 41,
-            },
-            {
-              revealed: false,
-              answer: "megkönnyebbül / ellazul",
-              points: 22,
-            },
-            {
-              revealed: false,
-              answer: "leveszi a mikrofonját / jelmezt",
-              points: 14,
-            },
-            {
-              revealed: false,
-              answer: "iszik",
-              points: 7,
-            },
-            {
-              revealed: false,
-              answer: "meghajol / köszön",
-              points: 6,
-            },
+          question: "Name a country from each continent from which we had at least one student who completed a project",
+          answer: "Be creative!",
+          answerRevealed: false,
+        },
+        {
+          type: "multiple_choice",
+          played: false,
+          revealed: false,
+          question: "What hour of day are sessions most commonly scheduled?",
+          options: [
+            { text: "16", detail: "(11.56% of sessions)" },
+            { text: "17", detail: "(13.22% of sessions)" },
+            { text: "18", detail: "(11.31% of sessions)" },
+            { text: "19", detail: "(9.08% of sessions)" },
           ],
+          answer: "17",
+          answerRevealed: false,
+        },
+        {
+          type: "multiple_choice",
+          played: false,
+          revealed: false,
+          question: "Which publication/outlet has the most 'published' showcasing outcomes?",
+          options: [
+            { text: "ResearchGate", detail: "(553)" },
+            { text: "Curieux Review", detail: "(315)" },
+            { text: "Journal of High School Science", detail: "(19)" },
+            { text: "Youth Medical Journal", detail: "(17)" },
+          ],
+          answer: "ResearchGate",
+          answerRevealed: false,
+        },
+        {
+          type: "multiple_choice",
+          played: false,
+          revealed: false,
+          question: "What's the biggest single payment we've ever received?",
+          options: [
+            { text: "$11,450", detail: "(Yiran Tong)" },
+            { text: "$31,183.50", detail: "(Envision Pod and Core tokens)" },
+            { text: "$60,000", detail: "(Summer Discovery 24 Core students)" },
+            { text: "$122,515", detail: "(Zenith subsidy program)" },
+          ],
+          answer: "$122,515",
+          answerRevealed: false,
+        },
+        {
+          type: "multiple_choice",
+          played: false,
+          revealed: false,
+          question: "How many transactional emails have we sent out in 2025?",
+          options: [
+            { text: "112,013" },
+            { text: "158,110" },
+            { text: "201,863" },
+            { text: "290,965" },
+          ],
+          answer: "290,965",
+          answerRevealed: false,
+        },
+        {
+          type: "multiple_choice",
+          played: false,
+          revealed: false,
+          question: "What is the highest mentor rate among accepted mentors?",
+          options: [
+            { text: "$175" },
+            { text: "$210" },
+            { text: "$250", detail: "(Clark Hochgraf)" },
+            { text: "$299" },
+          ],
+          answer: "$250",
+          answerRevealed: false,
+        },
+        {
+          type: "multiple_choice",
+          played: false,
+          revealed: false,
+          question: "Which Pods course has the largest total enrollment?",
+          options: [
+            { text: "AI in STEM", detail: "(249)" },
+            { text: "Cells Gone Rogue", detail: "(189)" },
+            { text: "Explore Gene Editing", detail: "(299)" },
+            { text: "Treating Cancer", detail: "(196)" },
+          ],
+          answer: "Explore Gene Editing",
+          answerRevealed: false,
         },
       ],
     },
     {
-      name: "Püré",
+      name: "Who's Hungary?",
+      color: categoryColors["Who's Hungary?"],
+      questions: [
+        {
+          type: "statements",
+          played: false,
+          revealed: false,
+          question: "What are we making?",
+          statements: [
+            "Egy tálban keverjük össze a lisztet, a cukrot, a kakaóport, a szódabikarbónát és a sót.",
+            "Add milk, oil, vanilla, and vinegar. Stir until smooth.",
+            "Öntsd a tésztát muffin formába (kb. ¾-ig töltve)",
+            "Bake at 350 for 18–22 minutes, until a toothpick comes out clean. Ice with your frosting of choice.",
+          ],
+          revealedStatements: 0,
+          answer: "Chocolate Cupcake",
+          answerRevealed: false,
+        },
+        {
+          type: "statements",
+          played: false,
+          revealed: false,
+          question: "What are we making?",
+          statements: [
+            "Karamellizáljuk a hagymát",
+            "Deglaze. If using wine, add a splash and scrape up the browned bits.",
+            "Öntsd hozzá az alaplevet (és szükség esetén a vizet). Forrald fel, majd főzd lassú tűzön 10–15 percig.",
+            "Toast bread, place on soup, add cheese (Gruyere recommended), and broil until bubbly.",
+          ],
+          revealedStatements: 0,
+          answer: "French Onion Soup",
+          answerRevealed: false,
+        },
+        {
+          type: "statements",
+          played: false,
+          revealed: false,
+          question: "What are we making?",
+          statements: [
+            "Melegítsd fel az olajat egy serpenyőben közepes lángon. Add hozzá a babot, a fűszereket és egy csipet sót.",
+            "Roast and prep vegetables like tomato or onion to go on top",
+            "Melegítsd fel a tortillákat egy serpenyőben vagy mikrohullámú sütőben.",
+            "Spoon beans into tortillas and add toppings like guacamole, sour cream, and/or cheese",
+          ],
+          revealedStatements: 0,
+          answer: "Tacos",
+          answerRevealed: false,
+        },
+        {
+          type: "statements",
+          played: false,
+          revealed: false,
+          question: "What are we making?",
+          statements: [
+            "Tedd a sertéshúst fólia közé, és verd vékonyra a húst.",
+            "Bread it: Dredge in flour, then dip in beaten eggs, then coat in breadcrumbs",
+            "Melegítsünk olajat egy serpenyőben közepesen magas hőmérsékleten. Süssük 2-3 percig mindkét oldalát, amíg aranybarna és ropogós nem lesz.",
+            "Drain and let rest briefly on paper towels. Squeeze lemon on top",
+          ],
+          revealedStatements: 0,
+          answer: "Schnitzel",
+          answerRevealed: false,
+        },
+        {
+          type: "statements",
+          played: false,
+          revealed: false,
+          question: "What are we making?",
+          statements: [
+            "Soak rice noodles in warm water for 20–30 minutes until flexible. Drain.",
+            "Keverjük össze a szósz összes hozzávalóját.",
+            "Cook protein. Heat oil in a wok or large pan on medium-high. Then set aside.",
+            "Add hozzá a fokhagymát, pirítsd rövid ideig. Ezután told félre, üsd fel a tojásokat, és keverd össze könnyedén.",
+            "Add noodles and sauce. Toss quickly and add protein back in, bean sprouts, and green onions.",
+            "Szórjunk rá mogyorót, egy kevés lime-ot, és ha szeretjük a csípőset, chilit is.",
+          ],
+          revealedStatements: 0,
+          answer: "Pad Thai",
+          answerRevealed: false,
+        },
+        {
+          type: "statements",
+          played: false,
+          revealed: false,
+          question: "What are we making?",
+          statements: [
+            "In a bowl, whisk flour, sugar, baking powder, and salt.",
+            "Keverjük hozzá a tejet, a tojást, a vajat és a vaníliát, amíg puha tészta nem képződik.",
+            "Roll out on a floured surface (about ½ inch thick). Cut circles (use a cup) and poke holes in the middle (bottle cap or finger). Or you can roll the dough into balls.",
+            "Közepes lángon (kb. 175°C) hevítsük fel az olajat. Süssük oldalanként 1-2 percig, amíg aranybarna nem lesz.",
+            "Drain on paper towels. Roll in sugar, cinnamon sugar, or drizzle glaze and then add sprinkles.",
+          ],
+          revealedStatements: 0,
+          answer: "Donuts",
+          answerRevealed: false,
+        },
+        {
+          type: "statements",
+          played: false,
+          revealed: false,
+          question: "What are we making?",
+          statements: [
+            "Mix flour, baking powder, and salt. Add yogurt/milk and mix into a soft dough. Knead lightly for 1–2 minutes.",
+            "Vágd félbe a tésztát. Tekerd mindegyiket kör alakúra.",
+            "On one half of each circle, spread red sauce then add cheese and fillings.",
+            "Hajtsd félhold alakúra. Nyomd össze a széleit ujjaiddal vagy villával, hogy összeragadjon.",
+            "Brush lightly with olive oil if you want. Bake at 425°F (220°C) for 15–18 minutes, until golden",
+            "Hagyjuk kissé kihűlni.",
+          ],
+          revealedStatements: 0,
+          answer: "Calzone",
+          answerRevealed: false,
+        },
+        {
+          type: "statements",
+          played: false,
+          revealed: false,
+          question: "What are we making?",
+          statements: [
+            "Öblítsd le a rizst, amíg a víz többnyire tiszta nem lesz. Főzd vízben, majd hagyd állni 10 percig.",
+            "Mix vinegar, sugar, and salt. Gently fold into warm rice. Let cool slightly.",
+            "A töltelékeket vékony csíkokra vágjuk.",
+            "Spread a thin layer of rice on the nori. Add fillings across the middle. Roll tightly, sealing with the bare edge",
+            "Használj éles kést (a vágások között töröld át). Vágd falatnyi darabokra.",
+          ],
+          revealedStatements: 0,
+          answer: "Sushi",
+          answerRevealed: false,
+        },
+        {
+          type: "statements",
+          played: false,
+          revealed: false,
+          question: "What are we making?",
+          statements: [
+            "Cut potatoes into thick sticks. Fry in oil at medium heat until soft (about 5–6 min). Remove and set aside.",
+            "A lisztet, a sütőport, a sót és a hideg vizet/sört keverjük simára.",
+            "Pat cod dry, season with salt & pepper, then lightly coat in flour.",
+            "Közepesen magas lángon melegítsük fel az olajat. Mártsuk a halat a tésztába, és süssük 3-4 percig mindkét oldalát, amíg aranybarna nem lesz.",
+            "Serve with: Lemon wedges 🍋, tartar sauce or ketchup, malt vinegar",
+          ],
+          revealedStatements: 0,
+          answer: "Fish 'n Chips",
+          answerRevealed: false,
+        },
+        {
+          type: "statements",
+          played: false,
+          revealed: false,
+          question: "What are we making?",
+          statements: [
+            "Melegítsünk olajat egy serpenyőben. Pároljuk meg a hagymát, amíg megpuhul.",
+            "Stir in garlic, curry powder, and cumin. Cook 30 seconds until fragrant.",
+            "Add hozzá a húst és a zöldségeket. Keverd össze, hogy a fűszerek befedjék.",
+            "Pour in coconut milk. Simmer 15–20 minutes until everything is cooked. Adjust thickness with a little water if needed.",
+            "Rizssel vagy naannal tálaljuk.",
+          ],
+          revealedStatements: 0,
+          answer: "Curry",
+          answerRevealed: false,
+        },
+      ],
+    },
+    {
+      name: "Unique",
+      color: categoryColors["Unique"],
       questions: [
         {
           type: "trivia",
           played: false,
           revealed: false,
-          question: "Ki a 2 előadó? Bónusz: Mik a számok címei?",
-          answer: "Taylor Swift x Backstreet Boys",
-          videoId: "ugOI_5Q3900",
-          videoStart: 148,
+          question: "Name a COUNTRY that others won't",
+          answer: "Be unique!",
           answerRevealed: false,
-          point: 100,
-          funfact: "Elisabeth Taylor, Everybody"
         },
         {
           type: "trivia",
           played: false,
           revealed: false,
-          question: "Ki a 2 előadó? Bónusz: Mik a számok címei?",
-          answer: "Nirvana x Dead or Alive",
-          videoId: "-EmnNRw-cHE",
-          videoStart: 24,
+          question: "Name a FAST FOOD CHAIN that others won't",
+          answer: "Be unique!",
           answerRevealed: false,
-          point: 200,
-          funfact: "Smells Like Teen Spirit, You Spin Me Round (Like a Record)"
         },
         {
           type: "trivia",
           played: false,
           revealed: false,
-          question: "Ki a 2 előadó? Bónusz: Mik a számok címei?",
-          answer: "Carly Re Jepsen x DMX",
-          videoId: "Fegs-XVKgnM",
-          videoStart: 32,
+          question: "Name a POLYGENCE DEPARTMENT that others won't",
+          answer: "Be unique!",
           answerRevealed: false,
-          point: 300,
-          funfact: ""
-        },
-        {
-          type: "minigame",
-          played: false,
-          revealed: false,
-          question: "Egysorosok: Dolgok, amiket lehet mondani a lakásodra, de nem a párodra.",
-          answer: "-",
-          answerRevealed: false,
-          point: 400,
-          videoId: "3U_8bCVqoZs",
         },
         {
           type: "trivia",
           played: false,
           revealed: false,
-          question: "Ki a 2 előadó? Bónusz: Mik a számok címei?",
-          answer: "Mariah Carey x My Chemical Romance",
-          videoId: "3zQ53oXITyk",
-          videoStart: 49,
+          question: "Name a CAR BRAND that others won't",
+          answer: "Be unique!",
           answerRevealed: false,
-          point: 500,
-          funfact: "All I Want for Christmas Is You, Welcome to the Black Parade"
         },
-      ]
+        {
+          type: "trivia",
+          played: false,
+          revealed: false,
+          question: "Name an AI MODEL that others won't",
+          answer: "Be unique!",
+          answerRevealed: false,
+        },
+        {
+          type: "trivia",
+          played: false,
+          revealed: false,
+          question: "Name a PET that others won't",
+          answer: "Be unique!",
+          answerRevealed: false,
+        },
+        {
+          type: "trivia",
+          played: false,
+          revealed: false,
+          question: "Name a COLOR that others won't",
+          answer: "Be unique!",
+          answerRevealed: false,
+        },
+        {
+          type: "trivia",
+          played: false,
+          revealed: false,
+          question: "Name a STREAMING SERVICE that others won't",
+          answer: "Be unique!",
+          answerRevealed: false,
+        },
+        {
+          type: "trivia",
+          played: false,
+          revealed: false,
+          question: "Name a WINTER OLYMPIC SPORT that others won't",
+          answer: "Be unique!",
+          answerRevealed: false,
+        },
+        {
+          type: "trivia",
+          played: false,
+          revealed: false,
+          question: "Name an ADJECTIVE FOR WEATHER that others won't",
+          answer: "Be unique!",
+          answerRevealed: false,
+        },
+      ],
+    },
+    // Center position (5) - Just do it with multicolor
+    {
+      name: "Just do it",
+      color: "multicolor",
+      questions: [
+        {
+          type: "trivia",
+          played: false,
+          revealed: false,
+          question: "Post a team selfie on #austin-2026 on Slack",
+          answer: "Do it!",
+          answerRevealed: false,
+        },
+        {
+          type: "trivia",
+          played: false,
+          revealed: false,
+          question: "Spell a team member's name using your bodies",
+          answer: "Do it!",
+          answerRevealed: false,
+        },
+        {
+          type: "trivia",
+          played: false,
+          revealed: false,
+          question: "Sing a song that features a woman's name",
+          answer: "Do it!",
+          answerRevealed: false,
+        },
+        {
+          type: "trivia",
+          played: false,
+          revealed: false,
+          question: "Toilet paper pull",
+          answer: "Do it!",
+          answerRevealed: false,
+        },
+        {
+          type: "trivia",
+          played: false,
+          revealed: false,
+          question: "Recognize both songs!",
+          answer: "Dua Lipa - Levitating vs Groovehouse - Hajnal",
+          answerRevealed: false,
+          audio: "/hajnal-levitating.mp3",
+          audioStartTime: 21,
+        },
+        {
+          type: "trivia",
+          played: false,
+          revealed: false,
+          question: "Two story house of cards",
+          answer: "Do it!",
+          answerRevealed: false,
+        },
+        {
+          type: "trivia",
+          played: false,
+          revealed: false,
+          question: "Count to 10 as a team (no overlapping!)",
+          answer: "Do it!",
+          answerRevealed: false,
+        },
+        {
+          type: "trivia",
+          played: false,
+          revealed: false,
+          question: "Recognize both songs!",
+          answer: "Flour - Mizu vs Britney Spears - Toxic",
+          answerRevealed: false,
+          audio: "/mizu-toxic.mp3",
+          audioStartTime: 46,
+        },
+        {
+          type: "trivia",
+          played: false,
+          revealed: false,
+          question: "Each team member has to have another's shoe",
+          answer: "Do it!",
+          answerRevealed: false,
+        },
+        {
+          type: "trivia",
+          played: false,
+          revealed: false,
+          question: "Candle blowing (while saying Polygence)",
+          answer: "Do it!",
+          answerRevealed: false,
+        },
+        {
+          type: "trivia",
+          played: false,
+          revealed: false,
+          question: "Marshmallow collecting with cup hands",
+          answer: "Do it!",
+          answerRevealed: false,
+        },
+      ],
     },
   ],
 };
 
-export {
-  fakeData,
-  realData,
-  fakeCategories
-};
+export { categoryColors, allColors, realData };

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Night Color Grid</title>
+  <style>
+    @page {
+      size: tabloid landscape;
+      margin: 0.5in;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 0.5in;
+    }
+
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      grid-template-rows: repeat(5, 1fr);
+      gap: 12px;
+      width: calc(100vw - 1in);
+      aspect-ratio: 1;
+      max-height: calc(100vh - 1in);
+    }
+
+    .cell {
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: bold;
+      color: white;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    /* Colors */
+    .coral { background-color: #FF6B6B; }
+    .purple { background-color: #9B59B6; }
+    .teal { background-color: #1ABC9C; }
+    .orange { background-color: #F39C12; }
+    .blue { background-color: #3498DB; }
+
+    /* Multicolor cell with pie gradient */
+    .multicolor {
+      background: conic-gradient(
+        #FF6B6B 0deg 72deg,
+        #9B59B6 72deg 144deg,
+        #1ABC9C 144deg 216deg,
+        #F39C12 216deg 288deg,
+        #3498DB 288deg 360deg
+      );
+    }
+
+    @media print {
+      html, body {
+        height: 100%;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      
+      body {
+        padding: 0;
+        margin: 0;
+      }
+      
+      .grid-container {
+        width: 100%;
+        max-width: 16in;
+        aspect-ratio: 1;
+        max-height: 10in;
+      }
+
+      .cell {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="grid-container" id="grid"></div>
+
+  <script>
+    // 5 of each color
+    const colors = [
+      ...Array(5).fill('coral'),
+      ...Array(5).fill('purple'),
+      ...Array(5).fill('teal'),
+      ...Array(5).fill('orange'),
+      ...Array(5).fill('blue'),
+    ];
+
+    // Fisher-Yates shuffle
+    function shuffle(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    // Check if grid has more than 2 same colors in a row/column
+    function isValid(arr) {
+      const size = 5;
+      
+      // Check rows
+      for (let row = 0; row < size; row++) {
+        for (let col = 0; col < size - 2; col++) {
+          const idx = row * size + col;
+          if (arr[idx] === arr[idx + 1] && arr[idx + 1] === arr[idx + 2]) {
+            return false;
+          }
+        }
+      }
+      
+      // Check columns
+      for (let col = 0; col < size; col++) {
+        for (let row = 0; row < size - 2; row++) {
+          const idx = row * size + col;
+          if (arr[idx] === arr[idx + size] && arr[idx + size] === arr[idx + size * 2]) {
+            return false;
+          }
+        }
+      }
+      
+      return true;
+    }
+
+    // Generate valid grid
+    function generateValidGrid() {
+      let shuffled;
+      let attempts = 0;
+      do {
+        shuffled = shuffle(colors);
+        attempts++;
+      } while (!isValid(shuffled) && attempts < 100000);
+      
+      // Double-check and log
+      if (!isValid(shuffled)) {
+        console.warn('Could not find valid grid after', attempts, 'attempts');
+      } else {
+        console.log('Found valid grid after', attempts, 'attempts');
+      }
+      return shuffled;
+    }
+
+    // Render grid
+    const grid = document.getElementById('grid');
+    const validGrid = generateValidGrid();
+    
+    validGrid.forEach(color => {
+      const cell = document.createElement('div');
+      cell.className = `cell ${color}`;
+      grid.appendChild(cell);
+    });
+  </script>
+</body>
+</html>

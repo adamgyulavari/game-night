@@ -1,6 +1,6 @@
-import { useEffect, useRef } from 'react';
-import * as THREE from 'three';
-import './ColorBends.css';
+import { useEffect, useRef } from "react";
+import * as THREE from "three";
+import "./ColorBends.css";
 
 const MAX_COLORS = 8;
 
@@ -109,7 +109,7 @@ export default function ColorBends({
   warpStrength = 1,
   mouseInfluence = 1,
   parallax = 0.5,
-  noise = 0.1
+  noise = 0.1,
 }) {
   const containerRef = useRef(null);
   const rendererRef = useRef(null);
@@ -146,10 +146,10 @@ export default function ColorBends({
         uPointer: { value: new THREE.Vector2(0, 0) },
         uMouseInfluence: { value: mouseInfluence },
         uParallax: { value: parallax },
-        uNoise: { value: noise }
+        uNoise: { value: noise },
       },
       premultipliedAlpha: true,
-      transparent: true
+      transparent: true,
     });
     materialRef.current = material;
 
@@ -158,16 +158,16 @@ export default function ColorBends({
 
     const renderer = new THREE.WebGLRenderer({
       antialias: false,
-      powerPreference: 'high-performance',
-      alpha: true
+      powerPreference: "high-performance",
+      alpha: true,
     });
     rendererRef.current = renderer;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setClearColor(0x000000, transparent ? 0 : 1);
-    renderer.domElement.style.width = '100%';
-    renderer.domElement.style.height = '100%';
-    renderer.domElement.style.display = 'block';
+    renderer.domElement.style.width = "100%";
+    renderer.domElement.style.height = "100%";
+    renderer.domElement.style.display = "block";
     container.appendChild(renderer.domElement);
 
     const clock = new THREE.Clock();
@@ -181,12 +181,12 @@ export default function ColorBends({
 
     handleResize();
 
-    if ('ResizeObserver' in window) {
+    if ("ResizeObserver" in window) {
       const ro = new ResizeObserver(handleResize);
       ro.observe(container);
       resizeObserverRef.current = ro;
     } else {
-      window.addEventListener('resize', handleResize);
+      window.addEventListener("resize", handleResize);
     }
 
     const loop = () => {
@@ -213,7 +213,7 @@ export default function ColorBends({
     return () => {
       if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
       if (resizeObserverRef.current) resizeObserverRef.current.disconnect();
-      else window.removeEventListener('resize', handleResize);
+      else window.removeEventListener("resize", handleResize);
       geometry.dispose();
       material.dispose();
       renderer.dispose();
@@ -238,8 +238,8 @@ export default function ColorBends({
     material.uniforms.uParallax.value = parallax;
     material.uniforms.uNoise.value = noise;
 
-    const toVec3 = hex => {
-      const h = hex.replace('#', '').trim();
+    const toVec3 = (hex) => {
+      const h = hex.replace("#", "").trim();
       const v =
         h.length === 3
           ? [parseInt(h[0] + h[0], 16), parseInt(h[1] + h[1], 16), parseInt(h[2] + h[2], 16)]
@@ -268,7 +268,7 @@ export default function ColorBends({
     parallax,
     noise,
     colors,
-    transparent
+    transparent,
   ]);
 
   useEffect(() => {
@@ -276,16 +276,16 @@ export default function ColorBends({
     const container = containerRef.current;
     if (!material || !container) return;
 
-    const handlePointerMove = e => {
+    const handlePointerMove = (e) => {
       const rect = container.getBoundingClientRect();
       const x = ((e.clientX - rect.left) / (rect.width || 1)) * 2 - 1;
       const y = -(((e.clientY - rect.top) / (rect.height || 1)) * 2 - 1);
       pointerTargetRef.current.set(x, y);
     };
 
-    container.addEventListener('pointermove', handlePointerMove);
+    container.addEventListener("pointermove", handlePointerMove);
     return () => {
-      container.removeEventListener('pointermove', handlePointerMove);
+      container.removeEventListener("pointermove", handlePointerMove);
     };
   }, []);
 
@@ -293,17 +293,19 @@ export default function ColorBends({
 }
 
 export const ConfiguredColorBends = () => {
-  return <div style={{ width: '100%', height: '1000px' }}>
-    <ColorBends
-      colors={["#ff5c7a", "#8a5cff", "#00ffd1"]}
-      rotation={0}
-      speed={0.2}
-      scale={1}
-      frequency={1}
-      warpStrength={1}
-      mouseInfluence={0}
-      parallax={0.6}
-      noise={0.08}
-    />
-  </div>
-}
+  return (
+    <div style={{ width: "100%", height: "1000px" }}>
+      <ColorBends
+        colors={["#ff5c7a", "#8a5cff", "#00ffd1"]}
+        rotation={0}
+        speed={0.2}
+        scale={1}
+        frequency={1}
+        warpStrength={1}
+        mouseInfluence={0}
+        parallax={0.6}
+        noise={0.08}
+      />
+    </div>
+  );
+};
